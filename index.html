@@ -2,456 +2,620 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KAMBULLA — Blog Oficial</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+    <title>KAMBULLA — Blog Oficial</title>
 
-body {
-    background: #050505;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-}
+    <style>
 
-/* NAVEGAÇÃO */
-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    min-height: 70px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 7%;
-    background: rgba(5, 5, 5, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #151515;
-    z-index: 1000;
-}
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
 
-.nav-logo {
-    color: #00eaff;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-decoration: none;
-    text-shadow: 0 0 10px #00eaff;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 25px;
-    list-style: none;
-}
+        body {
+            background: #050505;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-.nav-links a {
-    color: #ccc;
-    text-decoration: none;
-    font-size: 13px;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
+        /* NAVEGAÇÃO */
 
-.nav-links a:hover {
-    color: #00eaff;
-}
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+            background: rgba(5, 5, 5, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #151515;
+            z-index: 1000;
+        }
 
-/* INÍCIO */
-header {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 100px 30px 30px;
-    background: radial-gradient(circle at center, #063b45 0%, #050505 55%);
-}
+        .nav-logo {
+            color: #00eaff;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-decoration: none;
+            text-shadow: 0 0 10px #00eaff;
+        }
 
-.logo {
-    font-size: 64px;
-    font-weight: 900;
-    letter-spacing: 8px;
-    color: #00eaff;
-    text-shadow: 0 0 10px #00eaff, 0 0 25px #00eaff, 0 0 50px #00eaff;
-}
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
 
-.subtitle {
-    margin-top: 15px;
-    font-size: 18px;
-    letter-spacing: 4px;
-    color: #aaa;
-}
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
 
-/* BOTÕES */
-.button {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 14px 30px;
-    border: 1px solid #00eaff;
-    color: #00eaff;
-    text-decoration: none;
-    border-radius: 30px;
-    transition: 0.3s;
-}
+        .nav-links a:hover {
+            color: #00eaff;
+            text-shadow: 0 0 10px #00eaff;
+        }
 
-.button:hover {
-    background: #00eaff;
-    color: #000;
-    box-shadow: 0 0 25px #00eaff;
-}
+        /* PÁGINA INICIAL */
 
-/* SECÇÕES */
-section {
-    padding: 90px 25px;
-    max-width: 1000px;
-    margin: auto;
-    scroll-margin-top: 70px;
-}
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 30px 30px;
 
-h2 {
-    color: #00eaff;
-    font-size: 32px;
-    margin-bottom: 25px;
-    letter-spacing: 3px;
-}
+            background:
+                radial-gradient(
+                    circle at center,
+                    #063b45 0%,
+                    #050505 55%
+                );
+        }
 
-p {
-    color: #ccc;
-    line-height: 1.7;
-    font-size: 17px;
-}
+        .logo {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: #00eaff;
 
-/* CARTÕES */
-.card {
-    margin-top: 30px;
-    padding: 35px;
-    border: 1px solid #222;
-    background: #0b0b0b;
-    border-radius: 15px;
-}
+            text-shadow:
+                0 0 10px #00eaff,
+                0 0 25px #00eaff,
+                0 0 50px #00eaff;
+        }
 
-.card h3 {
-    color: white;
-    font-size: 28px;
-    margin-bottom: 12px;
-}
+        .subtitle {
+            margin-top: 15px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: #aaa;
+        }
 
-/* VÍDEO */
-.video-container {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    margin-top: 25px;
-    border-radius: 12px;
-    background: #000;
-}
+        /* BOTÕES */
 
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-}
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            border: 1px solid #00eaff;
+            color: #00eaff;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
 
-/* LOJA */
-.<section id="loja" class="store-section">
-    <div class="store-content">
+        .button:hover {
+            background: #00eaff;
+            color: #000;
+            box-shadow: 0 0 25px #00eaff;
+        }
 
-        <div class="store-label">KAMBULLA — LOJA OFICIAL</div>
+        /* SECÇÕES */
 
-        <h2>LOJA</h2>
+        section {
+            padding: 90px 25px;
+            max-width: 1000px;
+            margin: auto;
+            scroll-margin-top: 70px;
+        }
 
-        <div class="store-card">
+        h2 {
+            color: #00eaff;
+            font-size: 32px;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+        }
 
-            <h3>DI≠ERENTE</h3>
+        p {
+            color: #ccc;
+            line-height: 1.7;
+            font-size: 17px;
+        }
 
-            <div class="store-price">
-                200 MT <span>/ álbum digital</span>
-            </div>
+        /* CARTÕES */
 
-            <div class="store-status">
-                DISPONÍVEL EM BREVE
-            </div>
+        .card {
+            margin-top: 30px;
+            padding: 35px;
+            border: 1px solid #222;
+            background: #0b0b0b;
+            border-radius: 15px;
+        }
 
-        </div>
-    </div>
-</section>
-}
+        .card h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
 
-/* REDES SOCIAIS */
-.socials {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-top: 30px;
-}
+        /* VÍDEO YOUTUBE */
 
-.socials a {
-    display: block;
-    padding: 16px 20px;
-    border: 1px solid #222;
-    border-radius: 10px;
-    background: #0b0b0b;
-    color: #00eaff;
-    text-decoration: none;
-    font-size: 17px;
-    transition: 0.3s;
-}
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            margin-top: 25px;
+            border-radius: 12px;
+            background: #000;
+        }
 
-.socials a:hover {
-    border-color: #00eaff;
-    box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
-    transform: translateY(-2px);
-}
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
 
-/* RODAPÉ */
-footer {
-    text-align: center;
-    padding: 40px 20px;
-    border-top: 1px solid #222;
-    color: #666;
-}
+        /* LOJA */
 
-/* TELEMÓVEIS */
-@media (max-width: 700px) {
-    nav {
-        padding: 0 15px;
-    }
+        .store-section {
+            background:
+                radial-gradient(
+                    circle at center,
+                    #06272d 0%,
+                    #050505 65%
+                );
 
-    .nav-logo {
-        font-size: 16px;
-        letter-spacing: 2px;
-    }
+            border-top: 1px solid #142b30;
+            border-bottom: 1px solid #142b30;
+            max-width: 100%;
+            padding: 90px 25px;
+        }
 
-    .nav-links {
-        gap: 11px;
-    }
+        .store-content {
+            max-width: 1000px;
+            margin: auto;
+        }
 
-    .nav-links a {
-        font-size: 10px;
-    }
+        .store-label {
+            color: #00eaff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
 
-    .logo {
-        font-size: 43px;
-        letter-spacing: 5px;
-    }
+        .store-card {
+            max-width: 600px;
+            margin: 35px auto 0;
+            padding: 45px 30px;
+            text-align: center;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #17414a;
+            border-radius: 18px;
+        }
 
-    .subtitle {
-        font-size: 13px;
-        letter-spacing: 2px;
-    }
+        /* FONTE EXCLUSIVA DO NOME DO ÁLBUM */
 
-    h2 {
-        font-size: 27px;
-    }
+        .album-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 58px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: #00eaff;
+            margin: 20px 0;
+        }
 
-    p {
-        font-size: 16px;
-    }
+        .store-price {
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 25px;
+            color: white;
+        }
 
-    .card {
-        padding: 25px;
-    }
+        .store-price span {
+            font-size: 15px;
+            color: #aaa;
+        }
 
-    .store-card {
-        padding: 35px 20px;
-    }
+        .store-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            border: 1px solid #00eaff;
+            color: #00eaff;
+            background: transparent;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
 
-    .store-card h3 {
-        font-size: 30px;
-        letter-spacing: 3px;
-    }
-}
-</style>
+        /* REDES SOCIAIS */
+
+        .socials {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .socials a {
+            display: block;
+            padding: 16px 20px;
+            border: 1px solid #222;
+            border-radius: 10px;
+            background: #0b0b0b;
+            color: #00eaff;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            border-color: #00eaff;
+
+            box-shadow:
+                0 0 15px rgba(0, 234, 255, 0.3);
+
+            transform: translateY(-2px);
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+            color: #666;
+        }
+
+        /* TELEMÓVEIS */
+
+        @media (max-width: 700px) {
+
+            nav {
+                padding: 0 12px;
+            }
+
+            .nav-logo {
+                font-size: 15px;
+                letter-spacing: 1px;
+            }
+
+            .nav-links {
+                gap: 9px;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+                letter-spacing: 0;
+            }
+
+            .logo {
+                font-size: 43px;
+                letter-spacing: 5px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .store-card {
+                padding: 35px 20px;
+            }
+
+            .album-title {
+                font-size: 45px;
+                letter-spacing: 2px;
+            }
+
+            .store-price {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-<!-- NAVEGAÇÃO -->
-<nav>
-    <a href="#inicio" class="nav-logo">KAMBULLA</a>
+    <!-- NAVEGAÇÃO -->
 
-    <ul class="nav-links">
-        <li><a href="#inicio">INÍCIO</a></li>
-        <li><a href="#loja">LOJA</a></li>
-        <li><a href="#musica">MÚSICA</a></li>
-        <li><a href="#sobre">SOBRE</a></li>
-        <li><a href="#redes">REDES SOCIAIS</a></li>
-    </ul>
-</nav>
+    <nav>
 
-<!-- INÍCIO -->
-<header id="inicio">
-    <div class="logo">KAMBULLA</div>
-    <div class="subtitle">MÚSICA • ARTE</div>
-
-    <a href="#musica" class="button">EXPLORAR</a>
-</header>
-
-<!-- MÚSICA -->
-<section id="musica">
-    <h2>MÚSICA</h2>
-
-    <div class="card">
-        <h3>THEYNS 2</h3>
-
-        <p>
-            EP lançado em 2025.
-            Ouve o projeto completo no SoundCloud.
-        </p>
-
-        <a href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
-           target="_blank" rel="noopener noreferrer"
-           class="button">
-            OUVIR NO SOUNDCLOUD
+        <a href="#inicio" class="nav-logo">
+            KAMBULLA
         </a>
-    </div>
 
-    <div class="card">
-        <h3>WHOLEBODY</h3>
+        <ul class="nav-links">
 
-        <p>Videoclipe oficial de Kambulla.</p>
+            <li><a href="#inicio">INÍCIO</a></li>
 
-        <div class="video-container">
-            <iframe
-                src="https://www.youtube.com/embed/Nfpn4s7Pabs"
-                title="Kambulla - Wholebody"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen>
-            </iframe>
+            <li><a href="#loja">LOJA</a></li>
+
+            <li><a href="#musica">MÚSICA</a></li>
+
+            <li><a href="#sobre">SOBRE</a></li>
+
+            <li><a href="#redes">REDES SOCIAIS</a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- INÍCIO -->
+
+    <header id="inicio">
+
+        <div class="logo">
+            KAMBULLA
         </div>
 
-        <a href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
-           target="_blank" rel="noopener noreferrer"
-           class="button">
-            VER NO YOUTUBE
+        <div class="subtitle">
+            MÚSICA • ARTE
+        </div>
+
+        <a href="#musica" class="button">
+            EXPLORAR
         </a>
-    </div>
 
-    <div class="card">
-        <h3>ÁLBUM A CAMINHO</h3>
+    </header>
 
-        <p>
-            Um novo capítulo está a chegar.
-            Novos sons, novas histórias e uma nova fase.
-            Fica atento aos próximos lançamentos de Kambulla.
-        </p>
-    </div>
-</section>
 
-<!-- LOJA -->
-<section id="loja" class="store-section">
-    <div class="store-content">
+    <!-- LOJA -->
 
-        <div class="store-label">KAMBULLA — LOJA OFICIAL</div>
+    <section id="loja" class="store-section">
 
-        <h2>LOJA</h2>
+        <div class="store-content">
 
-        <p>
-            Música diretamente do artista para ti.
-            Adquire os teus projetos e apoia a música independente.
-        </p>
+            <div class="store-label">
+                KAMBULLA — LOJA OFICIAL
+            </div>
 
-        <div class="store-card">
+            <h2>LOJA</h2>
 
-            <div class="store-label">PRÓXIMO LANÇAMENTO</div>
+            <div class="store-card">
 
-            <h3>DI≠ERENTE</h3>
+                <h3 class="album-title">
+                    DI≠ERENTE
+                </h3>
 
-            <p class="store-description">
-                Um novo projeto. Uma nova fase.
-                Uma identidade diferente.
+                <div class="store-price">
+                    200 MT <span>/ álbum digital</span>
+                </div>
+
+                <a href="#loja" class="store-button"
+                   aria-disabled="true">
+                    DISPONÍVEL EM BREVE
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MÚSICA -->
+
+    <section id="musica">
+
+        <h2>MÚSICA</h2>
+
+        <!-- THEYNS 2 -->
+
+        <div class="card">
+
+            <h3>THEYNS 2</h3>
+
+            <p>
+                EP lançado em 2025.
+                Ouve o projeto completo no SoundCloud.
             </p>
 
-            <div class="store-price">
-                200 MT <span>/ álbum digital</span>
-            </div>
+            <a
+                href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button">
 
-            <div class="store-status">
-                DISPONÍVEL EM BREVE
-            </div>
+                OUVIR NO SOUNDCLOUD
+
+            </a>
 
         </div>
-    </div>
-</section>
 
-<!-- SOBRE -->
-<section id="sobre">
-    <h2>SOBRE KAMBULLA</h2>
 
-    <div class="card">
-        <p>
-            Kambulla aka The Young Nigga Star (theyns) é um artista
-            da cidade da Beira, Moçambique, que encontra na música
-            uma forma de expressar experiências, pensamentos e
-            diferentes perspectivas sobre a vida.
-        </p>
+        <!-- WHOLEBODY -->
 
-        <br>
+        <div class="card">
 
-        <p>
-            Movido pela criatividade e pela vontade de construir
-            uma identidade própria, Kambulla explora diferentes
-            sonoridades e transforma as suas vivências em música.
-        </p>
+            <h3>WHOLEBODY</h3>
 
-        <br>
+            <p>
+                Videoclipe oficial de Kambulla.
+            </p>
 
-        <p>
-            Este é o seu espaço oficial, onde podes acompanhar
-            a sua evolução, conhecer os seus projectos e ficar
-            por dentro dos próximos lançamentos.
-        </p>
-    </div>
-</section>
+            <div class="video-container">
 
-<!-- REDES SOCIAIS -->
-<section id="redes">
-    <h2>ACOMPANHA O KAMBULLA NAS REDES SOCIAIS</h2>
+                <iframe
+                    src="https://www.youtube.com/embed/Nfpn4s7Pabs"
+                    title="Kambulla - Wholebody"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
 
-    <div class="socials">
-        <a href="https://youtube.com/@kambulla_theyns"
-           target="_blank" rel="noopener noreferrer">
-            ▶ YouTube
-        </a>
+            </div>
 
-        <a href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
-           target="_blank" rel="noopener noreferrer">
-            ♪ SoundCloud
-        </a>
+            <a
+                href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button">
 
-        <a href="https://www.instagram.com/kambulla_theyns"
-           target="_blank" rel="noopener noreferrer">
-            ◎ Instagram
-        </a>
+                VER NO YOUTUBE
 
-        <a href="https://x.com/kambulla_theyns"
-           target="_blank" rel="noopener noreferrer">
-            𝕏 X
-        </a>
+            </a>
 
-        <a href="https://www.facebook.com/profile.php?id=100066304885758"
-           target="_blank" rel="noopener noreferrer">
-            f Facebook
-        </a>
-    </div>
-</section>
+        </div>
 
-<!-- RODAPÉ -->
-<footer>
-    © 2026 KAMBULLA — Todos os direitos reservados.
-</footer>
+
+        <!-- ÁLBUM A CAMINHO -->
+
+        <div class="card">
+
+            <h3>ÁLBUM A CAMINHO</h3>
+
+            <p>
+                Um novo capítulo está a chegar.
+                Novos sons, novas histórias e uma nova fase.
+                Fica atento aos próximos lançamentos de Kambulla.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOBRE KAMBULLA -->
+
+    <section id="sobre">
+
+        <h2>SOBRE KAMBULLA</h2>
+
+        <div class="card">
+
+            <p>
+                Kambulla aka The Young Nigga Star (theyns) é um artista
+                da cidade da Beira, Moçambique, que encontra na música
+                uma forma de expressar experiências, pensamentos e
+                diferentes perspectivas sobre a vida.
+            </p>
+
+            <br>
+
+            <p>
+                Movido pela criatividade e pela vontade de
+                construir uma identidade própria, Kambulla
+                explora diferentes sonoridades e transforma
+                as suas vivências em música.
+            </p>
+
+            <br>
+
+            <p>
+                Este é o seu espaço oficial, onde podes
+                acompanhar a sua evolução, conhecer os seus
+                projectos e ficar por dentro dos próximos
+                lançamentos.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REDES SOCIAIS -->
+
+    <section id="redes">
+
+        <h2>ACOMPANHA O KAMBULLA NAS REDES SOCIAIS</h2>
+
+        <div class="socials">
+
+            <a
+                href="https://youtube.com/@kambulla_theyns"
+                target="_blank"
+                rel="noopener noreferrer">
+                ▶ YouTube
+            </a>
+
+            <a
+                href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
+                target="_blank"
+                rel="noopener noreferrer">
+                ♪ SoundCloud
+            </a>
+
+            <a
+                href="https://www.instagram.com/kambulla_theyns"
+                target="_blank"
+                rel="noopener noreferrer">
+                ◎ Instagram
+            </a>
+
+            <a
+                href="https://x.com/kambulla_theyns"
+                target="_blank"
+                rel="noopener noreferrer">
+                𝕏 X
+            </a>
+
+            <a
+                href="https://www.facebook.com/profile.php?id=100066304885758"
+                target="_blank"
+                rel="noopener noreferrer">
+                f Facebook
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        © 2026 KAMBULLA — Todos os direitos reservados.
+
+    </footer>
 
 </body>
 </html>
