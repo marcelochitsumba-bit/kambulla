@@ -221,64 +221,73 @@ main {
     animation: subir 1s .1s both;
 }
 
-/* LOGÓTIPO ORIGINAL */
+/* FOTOGRAFIA KAMBULLA */
 
-.logo-wrap {
-    width: min(390px, 85vw);
-    aspect-ratio: 2.15 / 1;
+.hero-photo-wrap {
+    width: min(350px, 82vw);
+    aspect-ratio: 1 / 1;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 5px auto 20px;
+    margin: 5px auto 25px;
+    border-radius: 50%;
     animation: subir 1s .15s both, flutuar 5s 1.2s ease-in-out infinite;
 }
 
-.logo-orbit {
+.hero-photo-wrap::before {
+    content: "";
     position: absolute;
-    width: 112%;
-    height: 55%;
-    border: 1px solid rgba(0,234,255,.35);
+    inset: -9px;
+    border: 1px solid rgba(0,234,255,.65);
     border-radius: 50%;
-    transform: rotate(-13deg);
-    box-shadow: 0 0 15px rgba(0,234,255,.08);
+    box-shadow:
+        0 0 12px rgba(0,234,255,.35),
+        0 0 35px rgba(0,234,255,.16),
+        inset 0 0 18px rgba(0,234,255,.1);
+    animation: orbitaBrilho 4s ease-in-out infinite;
+}
+
+.hero-photo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: -19px;
+    border: 1px solid rgba(0,234,255,.18);
+    border-radius: 50%;
+    transform: rotate(25deg) scaleX(1.08);
     pointer-events: none;
 }
 
-.logo-orbit.dois {
-    width: 105%;
-    height: 75%;
-    transform: rotate(20deg);
-    border-color: rgba(0,234,255,.16);
-}
-
-.logo-wrap img {
-    display: block;
+.hero-photo {
     width: 100%;
-    height: auto;
+    height: 100%;
+    display: block;
     position: relative;
     z-index: 2;
-    object-fit: contain;
-    filter:
-        drop-shadow(0 0 8px rgba(0,234,255,.45))
-        drop-shadow(0 0 25px rgba(0,234,255,.2));
-    animation: brilhoImagem 4s ease-in-out infinite;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid rgba(0,234,255,.55);
+    filter: grayscale(100%) contrast(1.08);
+    box-shadow:
+        0 0 18px rgba(0,234,255,.3),
+        0 0 45px rgba(0,234,255,.13);
+}
+
+@keyframes orbitaBrilho {
+    0%,100% {
+        box-shadow: 0 0 12px rgba(0,234,255,.25),
+                    0 0 25px rgba(0,234,255,.08);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(0,234,255,.55),
+                    0 0 45px rgba(0,234,255,.2);
+    }
 }
 
 @keyframes flutuar {
     0%,100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
-}
-
-@keyframes brilhoImagem {
-    0%,100% {
-        filter: drop-shadow(0 0 7px rgba(0,234,255,.35))
-                drop-shadow(0 0 18px rgba(0,234,255,.15));
-    }
-    50% {
-        filter: drop-shadow(0 0 12px rgba(0,234,255,.7))
-                drop-shadow(0 0 30px rgba(0,234,255,.3));
-    }
 }
 
 .hero-logo {
@@ -790,8 +799,8 @@ footer {
 
     #inicio { min-height: calc(100vh - 85px); }
 
-    .logo-wrap {
-        width: min(330px, 88vw);
+    .hero-photo-wrap {
+        width: min(300px, 78vw);
     }
 
     .hero-logo {
@@ -861,7 +870,7 @@ footer {
                 <span class="nav-icon">
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0-18"/>
                     </svg>
                 </span>
                 INÍCIO
@@ -929,13 +938,11 @@ footer {
 
     <div class="hero-tag">INÍCIO</div>
 
-    <div class="logo-wrap">
-        <div class="logo-orbit"></div>
-        <div class="logo-orbit dois"></div>
-
+    <div class="hero-photo-wrap">
         <img
-            src="logotipo-kambulla.png"
-            alt="Logótipo oficial de Kambulla"
+            class="hero-photo"
+            src="https://i.ibb.co/GfdLqKxh/In-Shot-20261219-200522772.jpg"
+            alt="Kambulla — artista"
         >
     </div>
 
@@ -945,12 +952,12 @@ footer {
         MÚSICA • ARTE • IDENTIDADE
     </div>
 
-    <p class="hero-description"
-        Descobre a música e os projectos do kambulla.
+    <p class="hero-description">
+        Descobre a música e os projectos do Kambulla.
     </p>
 
     <button class="button" data-page="musica">
-        EXPLORAR<span>↗</span>
+        EXPLORAR <span>↗</span>
     </button>
 
     <div class="scroll-indicator">
@@ -1404,8 +1411,8 @@ function sendWhatsApp(event) {
 
     event.preventDefault();
 
-    if (!WHATSAPP_NUMBER) {
-        alert("O WhatsApp da loja ainda não foi configurado.");
+    if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("*")) {
+        alert("Configura o número completo do WhatsApp da loja.");
         return;
     }
 
