@@ -28,12 +28,12 @@
             top: 0;
             left: 0;
             width: 100%;
-            min-height: 70px;
+            min-height: 76px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 7%;
-            background: rgba(5, 5, 5, 0.96);
+            background: rgba(5, 5, 5, 0.97);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid #151515;
             z-index: 1000;
@@ -41,7 +41,7 @@
 
         .nav-logo {
             color: #00eaff;
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 900;
             letter-spacing: 3px;
             text-decoration: none;
@@ -51,15 +51,18 @@
 
         .nav-links {
             display: flex;
-            gap: 25px;
+            gap: 27px;
             list-style: none;
             align-items: center;
         }
 
         .nav-links a {
+            display: block;
+            padding: 12px 0;
             color: #ccc;
             text-decoration: none;
-            font-size: 13px;
+            font-size: 15px;
+            font-weight: bold;
             letter-spacing: 1px;
             transition: 0.3s;
             white-space: nowrap;
@@ -74,13 +77,13 @@
         /* SISTEMA DE PÁGINAS */
 
         main {
-            padding-top: 70px;
+            padding-top: 76px;
             min-height: 100vh;
         }
 
         .page {
             display: none;
-            min-height: calc(100vh - 70px);
+            min-height: calc(100vh - 76px);
         }
 
         .page.active {
@@ -102,7 +105,7 @@
         /* INÍCIO */
 
         #inicio {
-            min-height: calc(100vh - 70px);
+            min-height: calc(100vh - 76px);
             display: none;
             flex-direction: column;
             justify-content: center;
@@ -274,12 +277,13 @@
         .store-button {
             display: inline-block;
             margin-top: 30px;
-            padding: 14px 30px;
+            padding: 16px 34px;
             border: 1px solid #00eaff;
             color: #00eaff;
             background: transparent;
             border-radius: 30px;
-            font-size: 12px;
+            font-size: 14px;
+            font-weight: bold;
             letter-spacing: 2px;
             cursor: pointer;
             transition: 0.3s;
@@ -288,47 +292,51 @@
         .store-button:hover {
             background: #00eaff;
             color: #000;
+            box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
         }
 
-        /* PROCESSO DE COMPRA */
+        /* PÁGINAS DE COMPRA */
 
-        .order-panel {
-            display: none;
+        .checkout-card {
             max-width: 600px;
-            margin: 25px auto 0;
-            padding: 30px 20px;
-            background: #080808;
-            border: 1px solid #17414a;
-            border-radius: 15px;
+            margin: 35px auto 0;
+            padding: 35px 25px;
             text-align: center;
+            background: #0b0b0b;
+            border: 1px solid #17414a;
+            border-radius: 18px;
         }
 
-        .order-panel.active {
-            display: block;
-            animation: pageFade 0.3s ease;
-        }
-
-        .order-panel h3 {
+        .checkout-card h3 {
             color: #00eaff;
-            margin-bottom: 15px;
-            font-size: 21px;
+            font-size: 23px;
+            margin-bottom: 18px;
         }
 
-        .order-panel p {
-            font-size: 15px;
-            margin-bottom: 15px;
+        .checkout-card p {
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .checkout-price {
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 22px 0;
         }
 
         .payment-option {
             display: block;
             width: 100%;
-            padding: 15px;
-            margin: 12px 0;
+            padding: 19px;
+            margin: 15px 0;
             color: #00eaff;
             background: #101010;
             border: 1px solid #17414a;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: 1px;
             cursor: pointer;
             transition: 0.3s;
         }
@@ -336,24 +344,39 @@
         .payment-option:hover {
             background: #06272d;
             border-color: #00eaff;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.2);
         }
 
-        .payment-info {
-            display: none;
+        .payment-detail {
+            margin: 22px 0;
+            padding: 22px;
+            background: #080808;
+            border: 1px solid #17414a;
+            border-radius: 12px;
+        }
+
+        .payment-detail h3 {
+            color: #00eaff;
+            margin-bottom: 18px;
+        }
+
+        .payment-number {
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-instructions {
             margin-top: 20px;
-            padding: 20px;
-            border: 1px solid #222;
-            border-radius: 10px;
-        }
-
-        .payment-info.active {
-            display: block;
+            color: #aaa;
+            font-size: 14px;
         }
 
         .whatsapp-button {
             display: inline-block;
-            margin-top: 20px;
-            padding: 14px 22px;
+            margin-top: 22px;
+            padding: 16px 22px;
             border-radius: 30px;
             background: #00eaff;
             color: #000;
@@ -361,22 +384,32 @@
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            box-shadow: 0 0 20px #00eaff;
         }
 
         .order-note {
             color: #888;
-            font-size: 12px;
-            margin-top: 18px;
+            font-size: 13px;
+            margin-top: 22px;
         }
 
         .back-button {
             display: inline-block;
             margin-top: 25px;
+            padding: 10px 5px;
             color: #00eaff;
             background: transparent;
             border: none;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 15px;
+        }
+
+        .back-button:hover {
+            text-decoration: underline;
         }
 
         /* REDES SOCIAIS */
@@ -418,20 +451,28 @@
         /* TELEMÓVEIS */
 
         @media (max-width: 700px) {
+
             nav {
-                padding: 0 10px;
-                gap: 10px;
+                min-height: 82px;
+                display: block;
+                padding: 10px 14px 7px;
             }
 
             .nav-logo {
-                font-size: 14px;
-                letter-spacing: 1px;
+                display: block;
+                text-align: center;
+                font-size: 17px;
+                letter-spacing: 2px;
+                margin-bottom: 5px;
             }
 
             .nav-links {
-                gap: 9px;
+                display: flex;
+                justify-content: flex-start;
+                gap: 21px;
+                width: 100%;
+                max-width: 100%;
                 overflow-x: auto;
-                max-width: 78%;
                 scrollbar-width: none;
             }
 
@@ -440,8 +481,22 @@
             }
 
             .nav-links a {
-                font-size: 9px;
-                letter-spacing: 0;
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 0.3px;
+                padding: 10px 0;
+            }
+
+            main {
+                padding-top: 82px;
+            }
+
+            .page {
+                min-height: calc(100vh - 82px);
+            }
+
+            #inicio {
+                min-height: calc(100vh - 82px);
             }
 
             .logo {
@@ -462,6 +517,10 @@
                 font-size: 16px;
             }
 
+            .content-page {
+                padding: 55px 18px;
+            }
+
             .card {
                 padding: 25px;
             }
@@ -477,6 +536,10 @@
 
             .store-price {
                 font-size: 30px;
+            }
+
+            .checkout-card {
+                padding: 28px 18px;
             }
         }
     </style>
@@ -505,6 +568,7 @@
         <!-- INÍCIO -->
 
         <header id="inicio" class="page active">
+
             <div class="logo">KAMBULLA</div>
 
             <div class="subtitle">
@@ -514,6 +578,7 @@
             <button class="button" data-page="musica">
                 EXPLORAR
             </button>
+
         </header>
 
         <!-- LOJA -->
@@ -548,61 +613,105 @@
 
                 </div>
 
-                <!-- PAINEL DE COMPRA -->
+            </div>
 
-                <div class="order-panel" id="orderPanel">
+        </section>
 
-                    <h3>ESCOLHE O PAGAMENTO</h3>
+        <!-- ETAPA 1: ESCOLHER PAGAMENTO -->
 
-                    <p>
-                        Selecciona o método que pretendes utilizar.
+        <section id="compra" class="page content-page">
+
+            <div class="store-label">
+                KAMBULLA — LOJA OFICIAL
+            </div>
+
+            <h2>FINALIZAR COMPRA</h2>
+
+            <div class="checkout-card">
+
+                <h3>DI≠ERENTE</h3>
+
+                <p>
+                    Edição digital do álbum.
+                </p>
+
+                <div class="checkout-price">
+                    197 MT
+                </div>
+
+                <p>
+                    Escolhe o método de pagamento que pretendes utilizar.
+                </p>
+
+                <button class="payment-option"
+                    onclick="selectPayment('M-Pesa')">
+                    M-PESA
+                </button>
+
+                <button class="payment-option"
+                    onclick="selectPayment('e-Mola')">
+                    e-MOLA
+                </button>
+
+                <button class="back-button" onclick="showPage('loja')">
+                    ← VOLTAR À LOJA
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ETAPA 2: DADOS DE PAGAMENTO -->
+
+        <section id="pagamento" class="page content-page">
+
+            <div class="store-label">
+                KAMBULLA — LOJA OFICIAL
+            </div>
+
+            <h2>PAGAMENTO</h2>
+
+            <div class="checkout-card">
+
+                <div class="payment-detail">
+
+                    <h3 id="paymentTitle">
+                        PAGAMENTO
+                    </h3>
+
+                    <p class="payment-number" id="paymentNumber">
+                        Número de pagamento será disponibilizado em breve.
                     </p>
 
-                    <button class="payment-option"
-                        onclick="selectPayment('M-Pesa')">
-                        M-PESA
-                    </button>
-
-                    <button class="payment-option"
-                        onclick="selectPayment('e-Mola')">
-                        e-MOLA
-                    </button>
-
-                    <div class="payment-info" id="paymentInfo">
-
-                        <h3 id="paymentTitle"></h3>
-
-                        <p id="paymentNumber"></p>
-
-                        <p>
-                            Valor a pagar: <strong>197 MT</strong>
-                        </p>
-
-                        <p>
-                            Depois de efectuar o pagamento,
-                            envia o comprovativo pelo WhatsApp.
-                        </p>
-
-                        <a href="#"
-                           class="whatsapp-button"
-                           onclick="sendWhatsApp(event)">
-                            ENVIAR COMPROVATIVO PELO WHATSAPP
-                        </a>
-
-                    </div>
-
-                    <p class="order-note">
-                        O álbum só será enviado depois da confirmação
-                        do pagamento.
+                    <p class="payment-instructions">
+                        Efectua o pagamento de <strong>197 MT</strong>
+                        para o número indicado acima.
                     </p>
-
-                    <button class="back-button" onclick="closeOrder()">
-                        ← VOLTAR À LOJA
-                    </button>
 
                 </div>
 
+                <p>
+                    Depois de efectuar o pagamento, envia o comprovativo
+                    pelo WhatsApp para confirmação da tua compra.
+                </p>
+
+                <a href="#"
+                   class="whatsapp-button"
+                   onclick="sendWhatsApp(event)">
+                    ENVIAR COMPROVATIVO PELO WHATSAPP
+                </a>
+
+                <p class="order-note">
+                    O álbum só será enviado depois da confirmação
+                    do pagamento.
+                </p>
+
+                <button class="back-button" onclick="showPage('compra')">
+                    ← VOLTAR AOS MÉTODOS DE PAGAMENTO
+                </button>
+
             </div>
+
         </section>
 
         <!-- MÚSICA -->
@@ -771,7 +880,7 @@
         function showPage(pageId, updateHistory = true) {
 
             const pages = document.querySelectorAll(".page");
-            const links = document.querySelectorAll("[data-page]");
+            const links = document.querySelectorAll(".nav-links [data-page]");
 
             const target = document.getElementById(pageId);
 
@@ -785,10 +894,17 @@
 
             document.getElementById(pageId).classList.add("active");
 
+            /* Mantém LOJA seleccionada durante a compra */
+
+            const activeNavPage =
+                pageId === "compra" || pageId === "pagamento"
+                ? "loja"
+                : pageId;
+
             links.forEach(link => {
                 link.classList.toggle(
                     "active",
-                    link.dataset.page === pageId
+                    link.dataset.page === activeNavPage
                 );
             });
 
@@ -800,7 +916,6 @@
                 );
             }
 
-            closeOrder();
             window.scrollTo(0, 0);
         }
 
@@ -816,6 +931,8 @@
 
         });
 
+        /* BOTÃO VOLTAR DO NAVEGADOR */
+
         window.addEventListener("popstate", function() {
 
             const pageId = location.hash.replace("#", "") || "inicio";
@@ -824,7 +941,7 @@
 
         });
 
-        /* ABRIR A PÁGINA CORRECTA AO ENTRAR */
+        /* PÁGINA INICIAL */
 
         const initialPage = location.hash.replace("#", "");
 
@@ -834,43 +951,22 @@
             showPage("inicio", false);
         }
 
-        /* PROCESSO DE COMPRA */
+        /* ABRIR PROCESSO DE COMPRA */
 
         function openOrder() {
 
-            document.getElementById("orderPanel")
-                .classList.add("active");
-
-            document.getElementById("paymentInfo")
-                .classList.remove("active");
-
             selectedPayment = "";
+
+            showPage("compra");
 
         }
 
-        function closeOrder() {
-
-            const panel = document.getElementById("orderPanel");
-
-            if (panel) {
-                panel.classList.remove("active");
-            }
-
-            const info = document.getElementById("paymentInfo");
-
-            if (info) {
-                info.classList.remove("active");
-            }
-
-            selectedPayment = "";
-
-        }
+        /* ESCOLHER MÉTODO E ABRIR OUTRA PÁGINA */
 
         function selectPayment(method) {
 
             selectedPayment = method;
 
-            const info = document.getElementById("paymentInfo");
             const title = document.getElementById("paymentTitle");
             const number = document.getElementById("paymentNumber");
 
@@ -890,11 +986,11 @@
 
             }
 
-            info.classList.add("active");
+            showPage("pagamento");
 
         }
 
-        /* WHATSAPP */
+        /* ENVIAR COMPROVATIVO PELO WHATSAPP */
 
         function sendWhatsApp(event) {
 
