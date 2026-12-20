@@ -13,7 +13,6 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         body {
@@ -23,6 +22,7 @@
         }
 
         /* NAVEGAÇÃO */
+
         nav {
             position: fixed;
             top: 0;
@@ -33,7 +33,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 0 7%;
-            background: rgba(5, 5, 5, 0.94);
+            background: rgba(5, 5, 5, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid #151515;
             z-index: 1000;
@@ -46,12 +46,14 @@
             letter-spacing: 3px;
             text-decoration: none;
             text-shadow: 0 0 10px #00eaff;
+            flex-shrink: 0;
         }
 
         .nav-links {
             display: flex;
             gap: 25px;
             list-style: none;
+            align-items: center;
         }
 
         .nav-links a {
@@ -60,23 +62,62 @@
             font-size: 13px;
             letter-spacing: 1px;
             transition: 0.3s;
+            white-space: nowrap;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: #00eaff;
             text-shadow: 0 0 10px #00eaff;
         }
 
-        /* PÁGINA INICIAL */
-        header {
+        /* SISTEMA DE PÁGINAS */
+
+        main {
+            padding-top: 70px;
             min-height: 100vh;
-            display: flex;
+        }
+
+        .page {
+            display: none;
+            min-height: calc(100vh - 70px);
+        }
+
+        .page.active {
+            display: block;
+            animation: pageFade 0.35s ease;
+        }
+
+        @keyframes pageFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* INÍCIO */
+
+        #inicio {
+            min-height: calc(100vh - 70px);
+            display: none;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 100px 30px 30px;
-            background: radial-gradient(circle at center, #063b45 0%, #050505 55%);
+            padding: 50px 30px;
+            background: radial-gradient(
+                circle at center,
+                #063b45 0%,
+                #050505 55%
+            );
+        }
+
+        #inicio.active {
+            display: flex;
         }
 
         .logo {
@@ -84,7 +125,10 @@
             font-weight: 900;
             letter-spacing: 8px;
             color: #00eaff;
-            text-shadow: 0 0 10px #00eaff, 0 0 25px #00eaff, 0 0 50px #00eaff;
+            text-shadow:
+                0 0 10px #00eaff,
+                0 0 25px #00eaff,
+                0 0 50px #00eaff;
         }
 
         .subtitle {
@@ -95,6 +139,7 @@
         }
 
         /* BOTÕES */
+
         .button {
             display: inline-block;
             margin-top: 30px;
@@ -104,6 +149,9 @@
             text-decoration: none;
             border-radius: 30px;
             transition: 0.3s;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
         }
 
         .button:hover {
@@ -112,12 +160,12 @@
             box-shadow: 0 0 25px #00eaff;
         }
 
-        /* SECÇÕES */
-        section {
-            padding: 90px 25px;
+        /* PÁGINAS INTERNAS */
+
+        .content-page {
+            padding: 70px 25px;
             max-width: 1000px;
             margin: auto;
-            scroll-margin-top: 70px;
         }
 
         h2 {
@@ -134,6 +182,7 @@
         }
 
         /* CARTÕES */
+
         .card {
             margin-top: 30px;
             padding: 35px;
@@ -148,7 +197,8 @@
             margin-bottom: 12px;
         }
 
-        /* VÍDEO YOUTUBE */
+        /* VÍDEO */
+
         .video-container {
             position: relative;
             width: 100%;
@@ -167,12 +217,15 @@
         }
 
         /* LOJA */
-        .store-section {
-            background: radial-gradient(circle at center, #06272d 0%, #050505 65%);
+
+        #loja {
+            background: radial-gradient(
+                circle at center,
+                #06272d 0%,
+                #050505 65%
+            );
             border-top: 1px solid #142b30;
             border-bottom: 1px solid #142b30;
-            max-width: 100%;
-            padding: 90px 25px;
         }
 
         .store-content {
@@ -228,7 +281,6 @@
             border-radius: 30px;
             font-size: 12px;
             letter-spacing: 2px;
-            text-decoration: none;
             cursor: pointer;
             transition: 0.3s;
         }
@@ -238,7 +290,8 @@
             color: #000;
         }
 
-        /* PAINEL DE COMPRA */
+        /* PROCESSO DE COMPRA */
+
         .order-panel {
             display: none;
             max-width: 600px;
@@ -252,6 +305,7 @@
 
         .order-panel.active {
             display: block;
+            animation: pageFade 0.3s ease;
         }
 
         .order-panel h3 {
@@ -315,7 +369,18 @@
             margin-top: 18px;
         }
 
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            color: #00eaff;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
         /* REDES SOCIAIS */
+
         .socials {
             display: flex;
             flex-direction: column;
@@ -342,26 +407,36 @@
         }
 
         /* RODAPÉ */
+
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
             border-top: 1px solid #222;
             color: #666;
         }
 
         /* TELEMÓVEIS */
+
         @media (max-width: 700px) {
             nav {
-                padding: 0 12px;
+                padding: 0 10px;
+                gap: 10px;
             }
 
             .nav-logo {
-                font-size: 15px;
+                font-size: 14px;
                 letter-spacing: 1px;
             }
 
             .nav-links {
                 gap: 9px;
+                overflow-x: auto;
+                max-width: 78%;
+                scrollbar-width: none;
+            }
+
+            .nav-links::-webkit-scrollbar {
+                display: none;
             }
 
             .nav-links a {
@@ -410,222 +485,280 @@
 <body>
 
     <!-- NAVEGAÇÃO -->
+
     <nav>
-        <a href="#inicio" class="nav-logo">KAMBULLA</a>
+        <a href="#inicio" class="nav-logo" data-page="inicio">
+            KAMBULLA
+        </a>
 
         <ul class="nav-links">
-            <li><a href="#inicio">INÍCIO</a></li>
-            <li><a href="#loja">LOJA</a></li>
-            <li><a href="#musica">MÚSICA</a></li>
-            <li><a href="#sobre">SOBRE</a></li>
-            <li><a href="#redes">REDES SOCIAIS</a></li>
+            <li><a href="#inicio" data-page="inicio">INÍCIO</a></li>
+            <li><a href="#loja" data-page="loja">LOJA</a></li>
+            <li><a href="#musica" data-page="musica">MÚSICA</a></li>
+            <li><a href="#sobre" data-page="sobre">SOBRE</a></li>
+            <li><a href="#redes" data-page="redes">REDES SOCIAIS</a></li>
         </ul>
     </nav>
 
-    <!-- INÍCIO -->
-    <header id="inicio">
-        <div class="logo">KAMBULLA</div>
-        <div class="subtitle">MÚSICA • ARTE</div>
-        <a href="#musica" class="button">EXPLORAR</a>
-    </header>
+    <main>
 
-    <!-- LOJA -->
-    <section id="loja" class="store-section">
-        <div class="store-content">
+        <!-- INÍCIO -->
 
-            <div class="store-label">KAMBULLA — LOJA OFICIAL</div>
-            <h2>LOJA</h2>
+        <header id="inicio" class="page active">
+            <div class="logo">KAMBULLA</div>
 
-            <div class="store-card">
-                <h3 class="album-title">DI≠ERENTE</h3>
-
-                <div class="store-price">
-                    197 MT <span>/ álbum digital</span>
-                </div>
-
-                <p style="margin-top:20px;">
-                    Adquire a edição digital de DI≠ERENTE.
-                    O ficheiro será enviado após a confirmação
-                    do pagamento.
-                </p>
-
-                <button class="store-button" onclick="openOrder()">
-                    COMPRAR ÁLBUM
-                </button>
+            <div class="subtitle">
+                MÚSICA • ARTE
             </div>
 
-            <!-- PAINEL DE COMPRA -->
-            <div class="order-panel" id="orderPanel">
+            <button class="button" data-page="musica">
+                EXPLORAR
+            </button>
+        </header>
 
-                <h3>ESCOLHE O PAGAMENTO</h3>
+        <!-- LOJA -->
 
-                <p>Selecciona o método que pretendes utilizar.</p>
+        <section id="loja" class="page content-page">
 
-                <button class="payment-option" onclick="selectPayment('M-Pesa')">
-                    M-PESA
-                </button>
+            <div class="store-content">
 
-                <button class="payment-option" onclick="selectPayment('e-Mola')">
-                    e-MOLA
-                </button>
+                <div class="store-label">
+                    KAMBULLA — LOJA OFICIAL
+                </div>
 
-                <div class="payment-info" id="paymentInfo">
-                    <h3 id="paymentTitle"></h3>
+                <h2>LOJA</h2>
 
-                    <p id="paymentNumber"></p>
+                <div class="store-card">
 
-                    <p>Valor a pagar: <strong>197 MT</strong></p>
+                    <h3 class="album-title">DI≠ERENTE</h3>
 
-                    <p>
-                        Depois de efectuar o pagamento,
-                        envia o comprovativo pelo WhatsApp.
+                    <div class="store-price">
+                        197 MT <span>/ álbum digital</span>
+                    </div>
+
+                    <p style="margin-top:20px;">
+                        Adquire a edição digital de DI≠ERENTE.
+                        O ficheiro será enviado após a confirmação
+                        do pagamento.
                     </p>
 
-                    <a href="#" id="whatsappButton"
-                       class="whatsapp-button"
-                       onclick="sendWhatsApp(event)">
-                        ENVIAR COMPROVATIVO PELO WHATSAPP
-                    </a>
+                    <button class="store-button" onclick="openOrder()">
+                        COMPRAR ÁLBUM
+                    </button>
+
                 </div>
 
-                <p class="order-note">
-                    O álbum só será enviado depois da confirmação
-                    do pagamento.
+                <!-- PAINEL DE COMPRA -->
+
+                <div class="order-panel" id="orderPanel">
+
+                    <h3>ESCOLHE O PAGAMENTO</h3>
+
+                    <p>
+                        Selecciona o método que pretendes utilizar.
+                    </p>
+
+                    <button class="payment-option"
+                        onclick="selectPayment('M-Pesa')">
+                        M-PESA
+                    </button>
+
+                    <button class="payment-option"
+                        onclick="selectPayment('e-Mola')">
+                        e-MOLA
+                    </button>
+
+                    <div class="payment-info" id="paymentInfo">
+
+                        <h3 id="paymentTitle"></h3>
+
+                        <p id="paymentNumber"></p>
+
+                        <p>
+                            Valor a pagar: <strong>197 MT</strong>
+                        </p>
+
+                        <p>
+                            Depois de efectuar o pagamento,
+                            envia o comprovativo pelo WhatsApp.
+                        </p>
+
+                        <a href="#"
+                           class="whatsapp-button"
+                           onclick="sendWhatsApp(event)">
+                            ENVIAR COMPROVATIVO PELO WHATSAPP
+                        </a>
+
+                    </div>
+
+                    <p class="order-note">
+                        O álbum só será enviado depois da confirmação
+                        do pagamento.
+                    </p>
+
+                    <button class="back-button" onclick="closeOrder()">
+                        ← VOLTAR À LOJA
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MÚSICA -->
+
+        <section id="musica" class="page content-page">
+
+            <h2>MÚSICA</h2>
+
+            <div class="card">
+
+                <h3>THEYNS 2</h3>
+
+                <p>
+                    EP lançado em 2025.
+                    Ouve o projeto completo no SoundCloud.
                 </p>
+
+                <a href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    OUVIR NO SOUNDCLOUD
+                </a>
+
             </div>
 
-        </div>
-    </section>
+            <div class="card">
 
-    <!-- MÚSICA -->
-    <section id="musica">
-        <h2>MÚSICA</h2>
+                <h3>WHOLEBODY</h3>
 
-        <div class="card">
-            <h3>THEYNS 2</h3>
+                <p>
+                    Videoclipe oficial de Kambulla.
+                </p>
 
-            <p>
-                EP lançado em 2025.
-                Ouve o projeto completo no SoundCloud.
-            </p>
+                <div class="video-container">
 
-            <a href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
-               target="_blank" rel="noopener noreferrer"
-               class="button">
-                OUVIR NO SOUNDCLOUD
-            </a>
-        </div>
+                    <iframe
+                        src="https://www.youtube.com/embed/Nfpn4s7Pabs"
+                        title="Kambulla - Wholebody"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
 
-        <div class="card">
-            <h3>WHOLEBODY</h3>
+                </div>
 
-            <p>Videoclipe oficial de Kambulla.</p>
+                <a href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    VER NO YOUTUBE
+                </a>
 
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube.com/embed/Nfpn4s7Pabs"
-                    title="Kambulla - Wholebody"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
             </div>
 
-            <a href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
-               target="_blank" rel="noopener noreferrer"
-               class="button">
-                VER NO YOUTUBE
-            </a>
-        </div>
+            <div class="card">
 
-        <div class="card">
-            <h3>ÁLBUM A CAMINHO</h3>
+                <h3>ÁLBUM A CAMINHO</h3>
 
-            <p>
-                Um novo capítulo está a chegar.
-                Novos sons, novas histórias e uma nova fase.
-                Fica atento aos próximos lançamentos de Kambulla.
-            </p>
-        </div>
-    </section>
+                <p>
+                    Um novo capítulo está a chegar.
+                    Novos sons, novas histórias e uma nova fase.
+                    Fica atento aos próximos lançamentos de Kambulla.
+                </p>
 
-    <!-- SOBRE KAMBULLA -->
-    <section id="sobre">
-        <h2>SOBRE KAMBULLA</h2>
+            </div>
 
-        <div class="card">
-            <p>
-                Kambulla aka The Young Nigga Star (theyns) é um artista
-                da cidade da Beira, Moçambique, que encontra na música
-                uma forma de expressar experiências, pensamentos e
-                diferentes perspectivas sobre a vida.
-            </p>
+        </section>
 
-            <br>
+        <!-- SOBRE -->
 
-            <p>
-                Movido pela criatividade e pela vontade de
-                construir uma identidade própria, Kambulla
-                explora diferentes sonoridades e transforma
-                as suas vivências em música.
-            </p>
+        <section id="sobre" class="page content-page">
 
-            <br>
+            <h2>SOBRE KAMBULLA</h2>
 
-            <p>
-                Este é o seu espaço oficial, onde podes
-                acompanhar a sua evolução, conhecer os seus
-                projectos e ficar por dentro dos próximos
-                lançamentos.
-            </p>
-        </div>
-    </section>
+            <div class="card">
 
-    <!-- REDES SOCIAIS -->
-    <section id="redes">
-        <h2>ACOMPANHA O KAMBULLA NAS REDES SOCIAIS</h2>
+                <p>
+                    Kambulla aka The Young Nigga Star (theyns) é um artista
+                    da cidade da Beira, Moçambique, que encontra na música
+                    uma forma de expressar experiências, pensamentos e
+                    diferentes perspectivas sobre a vida.
+                </p>
 
-        <div class="socials">
-            <a href="https://youtube.com/@kambulla_theyns"
-               target="_blank" rel="noopener noreferrer">
-                ▶ YouTube
-            </a>
+                <br>
 
-            <a href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
-               target="_blank" rel="noopener noreferrer">
-                ♪ SoundCloud
-            </a>
+                <p>
+                    Movido pela criatividade e pela vontade de
+                    construir uma identidade própria, Kambulla
+                    explora diferentes sonoridades e transforma
+                    as suas vivências em música.
+                </p>
 
-            <a href="https://www.instagram.com/kambulla_theyns"
-               target="_blank" rel="noopener noreferrer">
-                ◎ Instagram
-            </a>
+                <br>
 
-            <a href="https://x.com/kambulla_theyns"
-               target="_blank" rel="noopener noreferrer">
-                𝕏 X
-            </a>
+                <p>
+                    Este é o seu espaço oficial, onde podes
+                    acompanhar a sua evolução, conhecer os seus
+                    projectos e ficar por dentro dos próximos
+                    lançamentos.
+                </p>
 
-            <a href="https://www.facebook.com/profile.php?id=100066304885758"
-               target="_blank" rel="noopener noreferrer">
-                f Facebook
-            </a>
-        </div>
-    </section>
+            </div>
 
-    <!-- RODAPÉ -->
+        </section>
+
+        <!-- REDES SOCIAIS -->
+
+        <section id="redes" class="page content-page">
+
+            <h2>ACOMPANHA O KAMBULLA NAS REDES SOCIAIS</h2>
+
+            <div class="socials">
+
+                <a href="https://youtube.com/@kambulla_theyns"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ▶ YouTube
+                </a>
+
+                <a href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ♪ SoundCloud
+                </a>
+
+                <a href="https://www.instagram.com/kambulla_theyns"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ◎ Instagram
+                </a>
+
+                <a href="https://x.com/kambulla_theyns"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    𝕏 X
+                </a>
+
+                <a href="https://www.facebook.com/profile.php?id=100066304885758"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    f Facebook
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
     <footer>
         © 2026 KAMBULLA — Todos os direitos reservados.
     </footer>
 
     <script>
-        /*
-          CONFIGURAÇÃO DA LOJA
 
-          Preenche os números quando estiveres pronto.
-
-          WhatsApp: código do país + número, sem o sinal +.
-          Exemplo de formato: 258XXXXXXXXX
-        */
+        /* CONFIGURAÇÃO DA LOJA */
 
         const WHATSAPP_NUMBER = "";
         const MPESA_NUMBER = "";
@@ -633,18 +766,108 @@
 
         let selectedPayment = "";
 
+        /* NAVEGAÇÃO ENTRE PÁGINAS */
+
+        function showPage(pageId, updateHistory = true) {
+
+            const pages = document.querySelectorAll(".page");
+            const links = document.querySelectorAll("[data-page]");
+
+            const target = document.getElementById(pageId);
+
+            if (!target || !target.classList.contains("page")) {
+                pageId = "inicio";
+            }
+
+            pages.forEach(page => {
+                page.classList.remove("active");
+            });
+
+            document.getElementById(pageId).classList.add("active");
+
+            links.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.dataset.page === pageId
+                );
+            });
+
+            if (updateHistory) {
+                history.pushState(
+                    { page: pageId },
+                    "",
+                    "#" + pageId
+                );
+            }
+
+            closeOrder();
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll("[data-page]").forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                showPage(this.dataset.page);
+
+            });
+
+        });
+
+        window.addEventListener("popstate", function() {
+
+            const pageId = location.hash.replace("#", "") || "inicio";
+
+            showPage(pageId, false);
+
+        });
+
+        /* ABRIR A PÁGINA CORRECTA AO ENTRAR */
+
+        const initialPage = location.hash.replace("#", "");
+
+        if (initialPage && document.getElementById(initialPage)) {
+            showPage(initialPage, false);
+        } else {
+            showPage("inicio", false);
+        }
+
+        /* PROCESSO DE COMPRA */
+
         function openOrder() {
+
+            document.getElementById("orderPanel")
+                .classList.add("active");
+
+            document.getElementById("paymentInfo")
+                .classList.remove("active");
+
+            selectedPayment = "";
+
+        }
+
+        function closeOrder() {
+
             const panel = document.getElementById("orderPanel");
 
-            panel.classList.add("active");
+            if (panel) {
+                panel.classList.remove("active");
+            }
 
-            panel.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+            const info = document.getElementById("paymentInfo");
+
+            if (info) {
+                info.classList.remove("active");
+            }
+
+            selectedPayment = "";
+
         }
 
         function selectPayment(method) {
+
             selectedPayment = method;
 
             const info = document.getElementById("paymentInfo");
@@ -654,34 +877,43 @@
             title.textContent = "PAGAMENTO POR " + method.toUpperCase();
 
             if (method === "M-Pesa") {
+
                 number.textContent = MPESA_NUMBER
                     ? "Número para pagamento: " + MPESA_NUMBER
                     : "Número de pagamento será disponibilizado em breve.";
+
             } else {
+
                 number.textContent = EMOLA_NUMBER
                     ? "Número para pagamento: " + EMOLA_NUMBER
                     : "Número de pagamento será disponibilizado em breve.";
+
             }
 
             info.classList.add("active");
 
-            info.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
         }
 
+        /* WHATSAPP */
+
         function sendWhatsApp(event) {
+
             event.preventDefault();
 
             if (!WHATSAPP_NUMBER) {
+
                 alert("O WhatsApp da loja ainda não foi configurado.");
+
                 return;
+
             }
 
             if (!selectedPayment) {
+
                 alert("Escolhe primeiro o método de pagamento.");
+
                 return;
+
             }
 
             const message =
@@ -697,9 +929,10 @@
                 encodeURIComponent(message);
 
             window.open(url, "_blank");
+
         }
+
     </script>
 
 </body>
 </html>
-
