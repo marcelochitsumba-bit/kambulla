@@ -2,1133 +2,1557 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAMBULLA — Blog Oficial</title>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #050505;
-            color: white;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        /* NAVEGAÇÃO */
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            min-height: 76px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 7%;
-            background: rgba(5, 5, 5, 0.97);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid #151515;
-            z-index: 1000;
-        }
-
-        .nav-logo {
-            color: #00eaff;
-            font-size: 23px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            text-decoration: none;
-            text-shadow: 0 0 10px #00eaff;
-            flex-shrink: 0;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 27px;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 12px 0;
-            color: #ccc;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            transition: 0.3s;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #00eaff;
-            text-shadow: 0 0 10px #00eaff;
-        }
-
-        /* SISTEMA DE PÁGINAS */
-
-        main {
-            padding-top: 76px;
-            min-height: 100vh;
-        }
-
-        .page {
-            display: none;
-            min-height: calc(100vh - 76px);
-        }
-
-        .page.active {
-            display: block;
-            animation: pageFade 0.35s ease;
-        }
-
-        @keyframes pageFade {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* INÍCIO */
-
-        #inicio {
-            min-height: calc(100vh - 76px);
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 50px 30px;
-            background: radial-gradient(
-                circle at center,
-                #063b45 0%,
-                #050505 55%
-            );
-        }
-
-        #inicio.active {
-            display: flex;
-        }
-
-        .logo {
-            font-size: 64px;
-            font-weight: 900;
-            letter-spacing: 8px;
-            color: #00eaff;
-            text-shadow:
-                0 0 10px #00eaff,
-                0 0 25px #00eaff,
-                0 0 50px #00eaff;
-        }
-
-        .subtitle {
-            margin-top: 15px;
-            font-size: 18px;
-            letter-spacing: 4px;
-            color: #aaa;
-        }
-
-        /* BOTÕES */
-
-        .button {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 14px 30px;
-            border: 1px solid #00eaff;
-            color: #00eaff;
-            text-decoration: none;
-            border-radius: 30px;
-            transition: 0.3s;
-            background: transparent;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .button:hover {
-            background: #00eaff;
-            color: #000;
-            box-shadow: 0 0 25px #00eaff;
-        }
-
-        /* PÁGINAS INTERNAS */
-
-        .content-page {
-            padding: 70px 25px;
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        h2 {
-            color: #00eaff;
-            font-size: 32px;
-            margin-bottom: 25px;
-            letter-spacing: 3px;
-        }
-
-        p {
-            color: #ccc;
-            line-height: 1.7;
-            font-size: 17px;
-        }
-
-        /* CARTÕES */
-
-        .card {
-            margin-top: 30px;
-            padding: 35px;
-            border: 1px solid #222;
-            background: #0b0b0b;
-            border-radius: 15px;
-        }
-
-        .card h3 {
-            color: white;
-            font-size: 28px;
-            margin-bottom: 12px;
-        }
-
-        /* VÍDEO */
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            margin-top: 25px;
-            border-radius: 12px;
-            background: #000;
-        }
-
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
-
-        /* LOJA */
-
-        #loja {
-            background: radial-gradient(
-                circle at center,
-                #06272d 0%,
-                #050505 65%
-            );
-            border-top: 1px solid #142b30;
-            border-bottom: 1px solid #142b30;
-        }
-
-        .store-content {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .store-label {
-            color: #00eaff;
-            font-size: 12px;
-            letter-spacing: 4px;
-            margin-bottom: 15px;
-        }
-
-        .store-card {
-            max-width: 600px;
-            margin: 35px auto 0;
-            padding: 45px 30px;
-            text-align: center;
-            background: rgba(10, 10, 10, 0.9);
-            border: 1px solid #17414a;
-            border-radius: 18px;
-        }
-
-        .album-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 58px;
-            font-weight: 600;
-            letter-spacing: 3px;
-            color: #00eaff;
-            margin: 20px 0;
-        }
-
-        .store-price {
-            font-size: 34px;
-            font-weight: bold;
-            margin-top: 25px;
-            color: white;
-        }
-
-        .store-price span {
-            font-size: 15px;
-            color: #aaa;
-        }
-
-        .store-button {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 16px 34px;
-            border: 1px solid #00eaff;
-            color: #00eaff;
-            background: transparent;
-            border-radius: 30px;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .store-button:hover {
-            background: #00eaff;
-            color: #000;
-            box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
-        }
-
-        /* PÁGINAS DE COMPRA */
-
-        .checkout-card {
-            max-width: 600px;
-            margin: 35px auto 0;
-            padding: 35px 25px;
-            text-align: center;
-            background: #0b0b0b;
-            border: 1px solid #17414a;
-            border-radius: 18px;
-        }
-
-        .checkout-card h3 {
-            color: #00eaff;
-            font-size: 23px;
-            margin-bottom: 18px;
-        }
-
-        .checkout-card p {
-            font-size: 16px;
-            margin-bottom: 18px;
-        }
-
-        .checkout-price {
-            color: white;
-            font-size: 30px;
-            font-weight: bold;
-            margin: 22px 0;
-        }
-
-        .payment-option {
-            display: block;
-            width: 100%;
-            padding: 19px;
-            margin: 15px 0;
-            color: #00eaff;
-            background: #101010;
-            border: 1px solid #17414a;
-            border-radius: 10px;
-            font-size: 17px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .payment-option:hover {
-            background: #06272d;
-            border-color: #00eaff;
-            box-shadow: 0 0 15px rgba(0, 234, 255, 0.2);
-        }
-
-        .payment-detail {
-            margin: 22px 0;
-            padding: 22px;
-            background: #080808;
-            border: 1px solid #17414a;
-            border-radius: 12px;
-        }
-
-        .payment-detail h3 {
-            color: #00eaff;
-            margin-bottom: 18px;
-        }
-
-        .payment-number {
-            color: white;
-            font-size: 19px;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .payment-instructions {
-            margin-top: 20px;
-            color: #aaa;
-            font-size: 14px;
-        }
-
-        /* CAMPOS DO COMPRADOR */
-
-        .buyer-form {
-            margin-top: 25px;
-            text-align: left;
-        }
-
-        .buyer-form label {
-            display: block;
-            margin: 18px 0 9px;
-            color: #00eaff;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-
-        .buyer-form input {
-            width: 100%;
-            padding: 15px;
-            background: #080808;
-            border: 1px solid #17414a;
-            border-radius: 9px;
-            color: white;
-            font-size: 16px;
-            outline: none;
-            font-family: Arial, Helvetica, sans-serif;
-        }
-
-        .buyer-form input:focus {
-            border-color: #00eaff;
-            box-shadow: 0 0 10px rgba(0, 234, 255, 0.15);
-        }
-
-        .buyer-form input::placeholder {
-            color: #666;
-        }
-
-        .whatsapp-button {
-            display: inline-block;
-            width: 100%;
-            margin-top: 25px;
-            padding: 17px 15px;
-            border-radius: 30px;
-            background: #00eaff;
-            color: #000;
-            text-decoration: none;
-            text-align: center;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            transition: 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .whatsapp-button:hover {
-            box-shadow: 0 0 20px #00eaff;
-        }
-
-        .order-note {
-            color: #888;
-            font-size: 13px;
-            margin-top: 22px;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 10px 5px;
-            color: #00eaff;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .back-button:hover {
-            text-decoration: underline;
-        }
-
-        /* REDES SOCIAIS */
-
-        .socials {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .socials a {
-            display: block;
-            padding: 16px 20px;
-            border: 1px solid #222;
-            border-radius: 10px;
-            background: #0b0b0b;
-            color: #00eaff;
-            text-decoration: none;
-            font-size: 17px;
-            transition: 0.3s;
-        }
-
-        .socials a:hover {
-            border-color: #00eaff;
-            box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
-            transform: translateY(-2px);
-        }
-
-        /* RODAPÉ */
-
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #222;
-            color: #666;
-        }
-
-        /* TELEMÓVEIS */
-
-        @media (max-width: 700px) {
-
-            nav {
-                min-height: 82px;
-                display: block;
-                padding: 10px 14px 7px;
-            }
-
-            .nav-logo {
-                display: block;
-                text-align: center;
-                font-size: 17px;
-                letter-spacing: 2px;
-                margin-bottom: 5px;
-            }
-
-            .nav-links {
-                display: flex;
-                justify-content: flex-start;
-                gap: 21px;
-                width: 100%;
-                max-width: 100%;
-                overflow-x: auto;
-                scrollbar-width: none;
-            }
-
-            .nav-links::-webkit-scrollbar {
-                display: none;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-                font-weight: bold;
-                letter-spacing: 0.3px;
-                padding: 10px 0;
-            }
-
-            main {
-                padding-top: 82px;
-            }
-
-            .page {
-                min-height: calc(100vh - 82px);
-            }
-
-            #inicio {
-                min-height: calc(100vh - 82px);
-            }
-
-            .logo {
-                font-size: 43px;
-                letter-spacing: 5px;
-            }
-
-            .subtitle {
-                font-size: 13px;
-                letter-spacing: 2px;
-            }
-
-            h2 {
-                font-size: 27px;
-            }
-
-            p {
-                font-size: 16px;
-            }
-
-            .content-page {
-                padding: 55px 18px;
-            }
-
-            .card {
-                padding: 25px;
-            }
-
-            .store-card {
-                padding: 35px 20px;
-            }
-
-            .album-title {
-                font-size: 45px;
-                letter-spacing: 2px;
-            }
-
-            .store-price {
-                font-size: 30px;
-            }
-
-            .checkout-card {
-                padding: 28px 18px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05090d">
+<title>KAMBULLA — Official Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+:root {
+    --cyan: #00eaff;
+    --cyan-soft: rgba(0,234,255,.15);
+    --bg: #05090d;
+    --panel: #0a1117;
+    --border: rgba(0,234,255,.19);
+    --muted: #8c9ba5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    font-family: 'Inter', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(0,234,255,.07), transparent 30%),
+        radial-gradient(circle at 85% 75%, rgba(0,100,130,.08), transparent 35%);
+}
+
+/* FUNDO DIGITAL */
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ambient::before,
+.ambient::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow:
+        12vw 15vh 3px rgba(0,234,255,.6),
+        30vw 65vh 2px rgba(0,234,255,.5),
+        48vw 22vh 3px rgba(0,234,255,.5),
+        75vw 45vh 2px rgba(0,234,255,.6),
+        90vw 18vh 3px rgba(0,234,255,.4),
+        65vw 85vh 2px rgba(0,234,255,.5),
+        20vw 90vh 2px rgba(0,234,255,.5);
+    animation: stars 7s ease-in-out infinite alternate;
+}
+
+.ambient::after {
+    transform: translate(40px, 30px);
+    opacity: .4;
+    animation-delay: -3s;
+}
+
+@keyframes stars {
+    from { opacity: .25; }
+    to { opacity: .8; }
+}
+
+/* NAVEGAÇÃO */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 78px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,9,13,.91);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,234,255,.12);
+    z-index: 1000;
+}
+
+.nav-logo {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-decoration: none;
+    text-shadow: 0 0 14px rgba(0,234,255,.6);
+    animation: logoGlow 4s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%,100% { text-shadow: 0 0 7px rgba(0,234,255,.35); }
+    50% { text-shadow: 0 0 17px rgba(0,234,255,.85); }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    color: #aab7bf;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.nav-icon {
+    width: 19px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 19px;
+    transition: .3s;
+}
+
+.nav-icon svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0,234,255,.6);
+}
+
+.nav-links a:hover .nav-icon,
+.nav-links a.active .nav-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 6px var(--cyan));
+}
+
+/* SISTEMA DE PÁGINAS */
+
+main {
+    padding-top: 78px;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    min-height: calc(100vh - 78px);
+}
+
+.page.active {
+    display: block;
+    animation: pageEnter .55s ease both;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(13px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* INÍCIO */
+
+#inicio {
+    display: none;
+    min-height: calc(100vh - 78px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 55px 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, rgba(0,80,95,.19), transparent 60%);
+}
+
+#inicio.active {
+    display: flex;
+}
+
+.hero-tag {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    margin-bottom: 17px;
+    animation: fadeUp .9s .1s both;
+}
+
+/* GLOBO DIGITAL */
+
+.globe-wrap {
+    width: 205px;
+    height: 205px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 23px;
+    animation: fadeUp 1s .15s both;
+}
+
+.globe {
+    width: 135px;
+    height: 135px;
+    position: relative;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(0,234,255,.8);
+    background:
+        radial-gradient(circle at 35% 30%, rgba(0,234,255,.25), transparent 35%),
+        radial-gradient(circle at 50% 50%, #07313b, #041018 72%);
+    box-shadow:
+        inset -15px -10px 30px rgba(0,0,0,.8),
+        inset 5px 5px 22px rgba(0,234,255,.18),
+        0 0 25px rgba(0,234,255,.22);
+    animation: globeFloat 5s ease-in-out infinite;
+}
+
+.globe::before {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    border-radius: 50%;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 17px,
+            rgba(0,234,255,.28) 18px,
+            transparent 19px 25px
+        );
+    transform: rotate(-20deg);
+}
+
+.globe::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    left: 25%;
+    width: 50%;
+    height: 120%;
+    border: 1px solid rgba(0,234,255,.4);
+    border-radius: 50%;
+    box-shadow: 15px 0 0 -1px rgba(0,234,255,.2),
+                -15px 0 0 -1px rgba(0,234,255,.2);
+}
+
+.globe-orbit {
+    position: absolute;
+    width: 195px;
+    height: 65px;
+    border: 1px solid rgba(0,234,255,.45);
+    border-radius: 50%;
+    transform: rotate(-28deg);
+    box-shadow: 0 0 12px rgba(0,234,255,.1);
+}
+
+.globe-orbit.two {
+    width: 180px;
+    height: 70px;
+    transform: rotate(58deg);
+    border-color: rgba(0,234,255,.2);
+}
+
+.orbit-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    top: 23px;
+    right: 15px;
+}
+
+@keyframes globeFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.hero-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 75px);
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: white;
+    text-shadow:
+        0 0 10px rgba(0,234,255,.8),
+        0 0 35px rgba(0,234,255,.3);
+    animation: fadeUp 1s .3s both, titleGlow 4s 1.5s infinite;
+}
+
+@keyframes titleGlow {
+    0%,100% { text-shadow: 0 0 10px rgba(0,234,255,.6), 0 0 30px rgba(0,234,255,.2); }
+    50% { text-shadow: 0 0 17px rgba(0,234,255,.9), 0 0 48px rgba(0,234,255,.4); }
+}
+
+.hero-subtitle {
+    margin-top: 17px;
+    color: #9cabb4;
+    font-size: 12px;
+    letter-spacing: 6px;
+    animation: fadeUp 1s .45s both;
+}
+
+.hero-description {
+    max-width: 440px;
+    margin-top: 20px;
+    color: #81919b;
+    font-size: 14px;
+    line-height: 1.8;
+    animation: fadeUp 1s .55s both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BOTÕES */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 15px 31px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: .3s;
+    background: rgba(0,234,255,.03);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.button:hover {
+    background: var(--cyan);
+    color: #001014;
+    box-shadow: 0 0 25px rgba(0,234,255,.35);
+    transform: translateY(-3px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 20px;
+    color: #50636d;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* PÁGINAS INTERNAS */
+
+.content-page {
+    max-width: 1050px;
+    margin: auto;
+    padding: 70px 25px;
+}
+
+.section-tag {
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+h2 {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    letter-spacing: 2px;
+}
+
+h2 span {
+    color: var(--cyan);
+}
+
+p {
+    color: #aab7bf;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* CARTÕES */
+
+.card {
+    margin-top: 25px;
+    padding: 32px;
+    border: 1px solid rgba(0,234,255,.12);
+    background: linear-gradient(135deg, rgba(10,20,27,.95), rgba(5,10,14,.95));
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: rgba(0,234,255,.4);
+    box-shadow: 0 0 25px rgba(0,234,255,.06);
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    margin-bottom: 13px;
+    letter-spacing: 1px;
+}
+
+.card h3 span {
+    color: var(--cyan);
+}
+
+/* LOJA */
+
+#loja {
+    background: radial-gradient(ellipse at 50% 35%, rgba(0,90,105,.16), transparent 65%);
+}
+
+.store-label {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.store-card {
+    max-width: 620px;
+    margin: 35px auto 0;
+    padding: 50px 30px;
+    text-align: center;
+    background:
+        linear-gradient(145deg, rgba(11,25,32,.96), rgba(5,10,14,.98));
+    border: 1px solid rgba(0,234,255,.28);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.store-card::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -150px;
+    right: -80px;
+    border: 1px solid rgba(0,234,255,.2);
+    border-radius: 50%;
+    box-shadow: 0 0 0 20px rgba(0,234,255,.025),
+                0 0 0 40px rgba(0,234,255,.02);
+}
+
+.album-title {
+    position: relative;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 62px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    margin: 20px 0;
+    text-shadow: 0 0 22px rgba(0,234,255,.2);
+}
+
+.store-price {
+    font-size: 34px;
+    font-weight: 800;
+    margin-top: 25px;
+    color: white;
+}
+
+.store-price span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.store-button {
+    margin-top: 30px;
+    padding: 16px 35px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: transparent;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.store-button:hover {
+    background: var(--cyan);
+    color: #001014;
+    box-shadow: 0 0 22px rgba(0,234,255,.3);
+    transform: translateY(-2px);
+}
+
+/* COMPRA E PAGAMENTO */
+
+.checkout-card {
+    max-width: 620px;
+    margin: 35px auto 0;
+    padding: 35px 25px;
+    text-align: center;
+    background: rgba(9,17,23,.95);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.checkout-card h3 {
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.checkout-card p {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.checkout-price {
+    color: white;
+    font-size: 31px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.payment-option {
+    display: block;
+    width: 100%;
+    padding: 19px;
+    margin: 15px 0;
+    color: var(--cyan);
+    background: #0b151c;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.payment-option:hover {
+    background: rgba(0,234,255,.1);
+    border-color: var(--cyan);
+    box-shadow: 0 0 18px rgba(0,234,255,.12);
+    transform: translateY(-2px);
+}
+
+.payment-detail {
+    margin: 22px 0;
+    padding: 25px 20px;
+    background: #070d12;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.payment-detail h3 {
+    color: var(--cyan);
+    margin-bottom: 18px;
+}
+
+.payment-number {
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.payment-instructions {
+    margin-top: 20px;
+    color: #9cabb4;
+    font-size: 14px;
+}
+
+/* DADOS DO COMPRADOR */
+
+.buyer-form {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.buyer-form label {
+    display: block;
+    margin: 18px 0 9px;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.buyer-form input {
+    width: 100%;
+    padding: 15px;
+    background: #060c11;
+    border: 1px solid #1b3943;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    transition: .3s;
+}
+
+.buyer-form input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(0,234,255,.12);
+}
+
+.buyer-form input::placeholder {
+    color: #5e6d76;
+}
+
+.whatsapp-button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px 15px;
+    border-radius: 5px;
+    background: var(--cyan);
+    color: #001014;
+    text-decoration: none;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.whatsapp-button:hover {
+    box-shadow: 0 0 22px rgba(0,234,255,.4);
+    transform: translateY(-2px);
+}
+
+.order-note {
+    color: #788992;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 5px;
+    color: var(--cyan);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+/* VÍDEO */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-top: 25px;
+    border-radius: 8px;
+    background: #000;
+    border: 1px solid var(--border);
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* SOBRE */
+
+.about-symbol {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    color: var(--cyan);
+    font-size: 65px;
+    text-align: center;
+    line-height: 75px;
+    text-shadow: 0 0 20px rgba(0,234,255,.5);
+    animation: starFloat 4s ease-in-out infinite;
+}
+
+@keyframes starFloat {
+    0%,100% { transform: rotate(0) scale(1); }
+    50% { transform: rotate(12deg) scale(1.08); }
+}
+
+/* REDES SOCIAIS */
+
+.socials {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px;
+    border: 1px solid rgba(0,234,255,.14);
+    border-radius: 8px;
+    background: #0a1218;
+    color: #c6d3d9;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    box-shadow: 0 0 18px rgba(0,234,255,.09);
+    transform: translateY(-3px);
+}
+
+.social-symbol {
+    color: var(--cyan);
+    font-size: 23px;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid rgba(0,234,255,.1);
+    color: #65747c;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 700px) {
+
+    nav {
+        min-height: 85px;
+        display: block;
+        padding: 9px 13px 6px;
+    }
+
+    .nav-logo {
+        display: block;
+        text-align: center;
+        font-size: 17px;
+        letter-spacing: 3px;
+        margin-bottom: 4px;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: flex-start;
+        gap: 22px;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 9px;
+        letter-spacing: .5px;
+        padding: 5px 0;
+    }
+
+    .nav-icon,
+    .nav-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    main {
+        padding-top: 85px;
+    }
+
+    .page {
+        min-height: calc(100vh - 85px);
+    }
+
+    #inicio {
+        min-height: calc(100vh - 85px);
+    }
+
+    .globe-wrap {
+        width: 175px;
+        height: 175px;
+    }
+
+    .globe {
+        width: 115px;
+        height: 115px;
+    }
+
+    .globe-orbit {
+        width: 165px;
+        height: 55px;
+    }
+
+    .globe-orbit.two {
+        width: 155px;
+        height: 60px;
+    }
+
+    .hero-logo {
+        font-size: 38px;
+        letter-spacing: 4px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .content-page {
+        padding: 55px 18px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .store-card {
+        padding: 38px 20px;
+    }
+
+    .album-title {
+        font-size: 47px;
+        letter-spacing: 2px;
+    }
+
+    .store-price {
+        font-size: 29px;
+    }
+
+    .checkout-card {
+        padding: 27px 17px;
+    }
+
+    .socials {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACESSIBILIDADE: REDUZ MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVEGAÇÃO -->
+<div class="ambient"></div>
 
-    <nav>
-        <a href="#inicio" class="nav-logo" data-page="inicio">
-            KAMBULLA
+<!-- NAVEGAÇÃO -->
+
+<nav>
+    <a href="#inicio" class="nav-logo" data-page="inicio">
+        KAMBULLA
+    </a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#inicio" data-page="inicio" class="active">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+                    </svg>
+                </span>
+                INÍCIO
+            </a>
+        </li>
+
+        <li>
+            <a href="#loja" data-page="loja">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 9l9-6 9 6-9 12L3 9z"/>
+                        <path d="M3 9h18M12 3l-2 6 2 12 2-12"/>
+                    </svg>
+                </span>
+                LOJA
+            </a>
+        </li>
+
+        <li>
+            <a href="#musica" data-page="musica">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </span>
+                MÚSICA
+            </a>
+        </li>
+
+        <li>
+            <a href="#sobre" data-page="sobre">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/>
+                    </svg>
+                </span>
+                SOBRE
+            </a>
+        </li>
+
+        <li>
+            <a href="#redes" data-page="redes">
+                <span class="nav-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <path d="M9 11l6-5M9 13l6 5"/>
+                    </svg>
+                </span>
+                REDES
+            </a>
+        </li>
+
+    </ul>
+</nav>
+
+<main>
+
+<!-- INÍCIO -->
+
+<header id="inicio" class="page active">
+
+    <div class="hero-tag">WELCOME TO THE UNIVERSE</div>
+
+    <div class="globe-wrap">
+        <div class="globe-orbit">
+            <div class="orbit-dot"></div>
+        </div>
+        <div class="globe-orbit two"></div>
+        <div class="globe"></div>
+    </div>
+
+    <div class="hero-logo">KAMBULLA</div>
+
+    <div class="hero-subtitle">
+        MÚSICA • ARTE • IDENTIDADE
+    </div>
+
+    <p class="hero-description">
+        Um universo próprio. Uma visão diferente.
+        Descobre a música, os projectos e o mundo de Kambulla.
+    </p>
+
+    <button class="button" data-page="musica">
+        EXPLORAR UNIVERSO <span>↗</span>
+    </button>
+
+    <div class="scroll-indicator">
+        KEEP EXPLORING
+    </div>
+
+</header>
+
+<!-- LOJA -->
+
+<section id="loja" class="page content-page">
+
+    <div class="store-label">KAMBULLA — OFFICIAL STORE</div>
+
+    <h2>LOJA <span>01</span></h2>
+
+    <div class="store-card">
+
+        <div class="section-tag">DIGITAL ALBUM</div>
+
+        <h3 class="album-title">DI≠ERENTE</h3>
+
+        <div class="store-price">
+            197 MT <span>/ álbum digital</span>
+        </div>
+
+        <p style="margin-top:20px;">
+            Adquire a edição digital de DI≠ERENTE.
+            O ficheiro será enviado após a confirmação
+            do pagamento.
+        </p>
+
+        <button class="store-button" onclick="openOrder()">
+            COMPRAR ÁLBUM ↗
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ETAPA 1: ESCOLHER PAGAMENTO -->
+
+<section id="compra" class="page content-page">
+
+    <div class="store-label">KAMBULLA — OFFICIAL STORE</div>
+
+    <h2>FINALIZAR <span>COMPRA</span></h2>
+
+    <div class="checkout-card">
+
+        <h3>DI≠ERENTE</h3>
+
+        <p>Edição digital do álbum.</p>
+
+        <div class="checkout-price">197 MT</div>
+
+        <p>Escolhe o método de pagamento que pretendes utilizar.</p>
+
+        <button class="payment-option"
+            onclick="selectPayment('M-Pesa')">
+            M-PESA
+        </button>
+
+        <button class="payment-option"
+            onclick="selectPayment('e-Mola')">
+            e-MOLA
+        </button>
+
+        <button class="back-button" onclick="showPage('loja')">
+            ← VOLTAR À LOJA
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ETAPA 2: PAGAMENTO -->
+
+<section id="pagamento" class="page content-page">
+
+    <div class="store-label">KAMBULLA — OFFICIAL STORE</div>
+
+    <h2>PAGAMENTO <span>02</span></h2>
+
+    <div class="checkout-card">
+
+        <div class="payment-detail">
+
+            <h3 id="paymentTitle">PAGAMENTO</h3>
+
+            <p class="payment-number" id="paymentNumber">
+                Número de pagamento será disponibilizado em breve.
+            </p>
+
+            <p class="payment-instructions">
+                Efectua o pagamento de <strong>197 MT</strong>
+                para o número indicado acima.
+            </p>
+
+        </div>
+
+        <p>
+            Depois de efectuar o pagamento, preenche os teus dados
+            e envia o comprovativo pelo WhatsApp.
+        </p>
+
+        <div class="buyer-form">
+
+            <label for="buyerName">O TEU NOME</label>
+
+            <input
+                type="text"
+                id="buyerName"
+                placeholder="Escreve o teu nome completo"
+                maxlength="80"
+                autocomplete="name"
+                required
+            >
+
+            <label for="transactionNumber">
+                NÚMERO DA TRANSAÇÃO
+            </label>
+
+            <input
+                type="text"
+                id="transactionNumber"
+                placeholder="Introduz o número da transação"
+                maxlength="60"
+                required
+            >
+
+        </div>
+
+        <button
+            class="whatsapp-button"
+            onclick="sendWhatsApp(event)">
+            ENVIAR PEDIDO PELO WHATSAPP
+        </button>
+
+        <p class="order-note">
+            Não te esqueças de anexar o comprovativo de pagamento
+            na conversa do WhatsApp. O álbum será enviado depois
+            da confirmação do pagamento.
+        </p>
+
+        <button class="back-button" onclick="showPage('compra')">
+            ← VOLTAR AOS MÉTODOS DE PAGAMENTO
+        </button>
+
+    </div>
+
+</section>
+
+<!-- MÚSICA -->
+
+<section id="musica" class="page content-page">
+
+    <div class="section-tag">SOUND & VISION</div>
+
+    <h2>MÚSICA <span>♪</span></h2>
+
+    <div class="card">
+
+        <h3>THEYNS <span>2</span></h3>
+
+        <p>
+            EP lançado em 2025.
+            Ouve o projecto completo no SoundCloud.
+        </p>
+
+        <a href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button">
+            OUVIR NO SOUNDCLOUD ↗
         </a>
 
-        <ul class="nav-links">
-            <li><a href="#inicio" data-page="inicio">INÍCIO</a></li>
-            <li><a href="#loja" data-page="loja">LOJA</a></li>
-            <li><a href="#musica" data-page="musica">MÚSICA</a></li>
-            <li><a href="#sobre" data-page="sobre">SOBRE</a></li>
-            <li><a href="#redes" data-page="redes">REDES SOCIAIS</a></li>
-        </ul>
-    </nav>
+    </div>
 
-    <main>
+    <div class="card">
 
-        <!-- INÍCIO -->
+        <h3>WHOLEBODY</h3>
 
-        <header id="inicio" class="page active">
+        <p>Videoclipe oficial de Kambulla.</p>
 
-            <div class="logo">KAMBULLA</div>
+        <div class="video-container">
 
-            <div class="subtitle">
-                MÚSICA • ARTE
-            </div>
+            <iframe
+                src="https://www.youtube.com/embed/Nfpn4s7Pabs"
+                title="Kambulla - Wholebody"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
 
-            <button class="button" data-page="musica">
-                EXPLORAR
-            </button>
+        </div>
 
-        </header>
+        <a href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button">
+            VER NO YOUTUBE ↗
+        </a>
 
-        <!-- LOJA -->
+    </div>
 
-        <section id="loja" class="page content-page">
+    <div class="card">
 
-            <div class="store-content">
+        <h3>ÁLBUM <span>A CAMINHO</span></h3>
 
-                <div class="store-label">
-                    KAMBULLA — LOJA OFICIAL
-                </div>
+        <p>
+            Fica atento aos próximos lançamentos de Kambulla.
+        </p>
 
-                <h2>LOJA</h2>
+    </div>
 
-                <div class="store-card">
+</section>
 
-                    <h3 class="album-title">DI≠ERENTE</h3>
+<!-- SOBRE -->
 
-                    <div class="store-price">
-                        197 MT <span>/ álbum digital</span>
-                    </div>
+<section id="sobre" class="page content-page">
 
-                    <p style="margin-top:20px;">
-                        Adquire a edição digital de DI≠ERENTE.
-                        O ficheiro será enviado após a confirmação
-                        do pagamento.
-                    </p>
+    <div class="section-tag">THE STORY BEHIND THE NAME</div>
 
-                    <button class="store-button" onclick="openOrder()">
-                        COMPRAR ÁLBUM
-                    </button>
+    <h2>SOBRE <span>KAMBULLA</span></h2>
 
-                </div>
+    <div class="card">
 
-            </div>
+        <div class="about-symbol">✦</div>
 
-        </section>
+        <p>
+            Kambulla aka The Young Nigga Star (theyns) é um artista
+            da cidade da Beira, Moçambique, que encontra na música
+            uma forma de expressar experiências, pensamentos e
+            diferentes perspectivas sobre a vida.
+        </p>
 
-        <!-- ETAPA 1: ESCOLHER PAGAMENTO -->
+        <br>
 
-        <section id="compra" class="page content-page">
+        <p>
+            Movido pela criatividade e pela vontade de
+            construir uma identidade própria, Kambulla
+            explora diferentes sonoridades e transforma
+            as suas vivências em música.
+        </p>
 
-            <div class="store-label">
-                KAMBULLA — LOJA OFICIAL
-            </div>
+        <br>
 
-            <h2>FINALIZAR COMPRA</h2>
+        <p>
+            Este é o seu espaço oficial, onde podes
+            acompanhar a sua evolução, conhecer os seus
+            projectos e ficar por dentro dos próximos
+            lançamentos.
+        </p>
 
-            <div class="checkout-card">
+    </div>
 
-                <h3>DI≠ERENTE</h3>
+</section>
 
-                <p>
-                    Edição digital do álbum.
-                </p>
+<!-- REDES SOCIAIS -->
 
-                <div class="checkout-price">
-                    197 MT
-                </div>
+<section id="redes" class="page content-page">
 
-                <p>
-                    Escolhe o método de pagamento que pretendes utilizar.
-                </p>
+    <div class="section-tag">STAY CONNECTED</div>
 
-                <button class="payment-option"
-                    onclick="selectPayment('M-Pesa')">
-                    M-PESA
-                </button>
+    <h2>REDES <span>SOCIAIS</span></h2>
 
-                <button class="payment-option"
-                    onclick="selectPayment('e-Mola')">
-                    e-MOLA
-                </button>
+    <p>
+        Acompanha Kambulla e fica por dentro de todos os lançamentos.
+    </p>
 
-                <button class="back-button" onclick="showPage('loja')">
-                    ← VOLTAR À LOJA
-                </button>
+    <div class="socials">
 
-            </div>
+        <a href="https://youtube.com/@kambulla_theyns"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="social-symbol">▶</span>
+            YouTube
+        </a>
 
-        </section>
+        <a href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="social-symbol">♪</span>
+            SoundCloud
+        </a>
 
-        <!-- ETAPA 2: DADOS DE PAGAMENTO -->
+        <a href="https://www.instagram.com/kambulla_theyns"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="social-symbol">◎</span>
+            Instagram
+        </a>
 
-        <section id="pagamento" class="page content-page">
+        <a href="https://x.com/kambulla_theyns"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="social-symbol">𝕏</span>
+            X
+        </a>
 
-            <div class="store-label">
-                KAMBULLA — LOJA OFICIAL
-            </div>
+        <a href="https://www.facebook.com/profile.php?id=100066304885758"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="social-symbol">f</span>
+            Facebook
+        </a>
 
-            <h2>PAGAMENTO</h2>
+    </div>
 
-            <div class="checkout-card">
+</section>
 
-                <div class="payment-detail">
+</main>
 
-                    <h3 id="paymentTitle">
-                        PAGAMENTO
-                    </h3>
+<footer>
+    © 2026 KAMBULLA — TODOS OS DIREITOS RESERVADOS.
+</footer>
 
-                    <p class="payment-number" id="paymentNumber">
-                        Número de pagamento será disponibilizado em breve.
-                    </p>
+<script>
 
-                    <p class="payment-instructions">
-                        Efectua o pagamento de <strong>197 MT</strong>
-                        para o número indicado acima.
-                    </p>
+/* CONFIGURAÇÃO DA LOJA */
 
-                </div>
+const WHATSAPP_NUMBER = "258875472765";
+const MPESA_NUMBER = "+258846660151";
+const EMOLA_NUMBER = "+258875472765";
 
-                <p>
-                    Depois de efectuar o pagamento, preenche os teus dados
-                    e envia o comprovativo pelo WhatsApp.
-                </p>
+let selectedPayment = "";
 
-                <!-- DADOS DO COMPRADOR -->
+/* NAVEGAÇÃO ENTRE PÁGINAS */
 
-                <div class="buyer-form">
+function showPage(pageId, updateHistory = true) {
 
-                    <label for="buyerName">O TEU NOME</label>
+    const pages = document.querySelectorAll(".page");
+    const links = document.querySelectorAll(".nav-links [data-page]");
 
-                    <input
-                        type="text"
-                        id="buyerName"
-                        placeholder="Escreve o teu nome completo"
-                        maxlength="80"
-                        autocomplete="name"
-                        required
-                    >
+    const target = document.getElementById(pageId);
 
-                    <label for="transactionNumber">
-                        NÚMERO DA TRANSAÇÃO
-                    </label>
+    if (!target || !target.classList.contains("page")) {
+        pageId = "inicio";
+    }
 
-                    <input
-                        type="text"
-                        id="transactionNumber"
-                        placeholder="Introduz o número da transação"
-                        maxlength="60"
-                        required
-                    >
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
 
-                </div>
+    document.getElementById(pageId).classList.add("active");
 
-                <button
-                    class="whatsapp-button"
-                    onclick="sendWhatsApp(event)">
-                    ENVIAR PEDIDO PELO WHATSAPP
-                </button>
+    const activeNavPage =
+        pageId === "compra" || pageId === "pagamento"
+        ? "loja"
+        : pageId;
 
-                <p class="order-note">
-                    Não te esqueças de anexar o comprovativo de pagamento
-                    na conversa do WhatsApp. O álbum será enviado depois
-                    da confirmação do pagamento.
-                </p>
+    links.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === activeNavPage
+        );
+    });
 
-                <button class="back-button" onclick="showPage('compra')">
-                    ← VOLTAR AOS MÉTODOS DE PAGAMENTO
-                </button>
+    if (updateHistory) {
+        history.pushState(
+            { page: pageId },
+            "",
+            "#" + pageId
+        );
+    }
 
-            </div>
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
 
-        </section>
+/* CLIQUES NA NAVEGAÇÃO */
 
-        <!-- MÚSICA -->
+document.querySelectorAll("[data-page]").forEach(link => {
 
-        <section id="musica" class="page content-page">
+    link.addEventListener("click", function(event) {
 
-            <h2>MÚSICA</h2>
+        event.preventDefault();
 
-            <div class="card">
+        showPage(this.dataset.page);
 
-                <h3>THEYNS 2</h3>
+    });
 
-                <p>
-                    EP lançado em 2025.
-                    Ouve o projeto completo no SoundCloud.
-                </p>
+});
 
-                <a href="https://on.soundcloud.com/qfXMa2XqRALlfSI36d"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="button">
-                    OUVIR NO SOUNDCLOUD
-                </a>
+/* BOTÃO VOLTAR DO NAVEGADOR */
 
-            </div>
+window.addEventListener("popstate", function() {
 
-            <div class="card">
+    const pageId = location.hash.replace("#", "") || "inicio";
 
-                <h3>WHOLEBODY</h3>
+    showPage(pageId, false);
 
-                <p>
-                    Videoclipe oficial de Kambulla.
-                </p>
+});
 
-                <div class="video-container">
+/* PÁGINA INICIAL */
 
-                    <iframe
-                        src="https://www.youtube.com/embed/Nfpn4s7Pabs"
-                        title="Kambulla - Wholebody"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
+const initialPage = location.hash.replace("#", "");
 
-                </div>
+if (initialPage && document.getElementById(initialPage)) {
+    showPage(initialPage, false);
+} else {
+    showPage("inicio", false);
+}
 
-                <a href="https://youtu.be/Nfpn4s7Pabs?si=FWpuhrzpXfPbWGvJ"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="button">
-                    VER NO YOUTUBE
-                </a>
+/* ABRIR PROCESSO DE COMPRA */
 
-            </div>
+function openOrder() {
 
-            <div class="card">
+    selectedPayment = "";
 
-                <h3>ÁLBUM A CAMINHO</h3>
+    document.getElementById("buyerName").value = "";
+    document.getElementById("transactionNumber").value = "";
 
-                <p>
-                    Fica atento aos próximos lançamentos de Kambulla.
-                </p>
+    showPage("compra");
+}
 
-            </div>
+/* ESCOLHER MÉTODO DE PAGAMENTO */
 
-        </section>
+function selectPayment(method) {
 
-        <!-- SOBRE -->
+    selectedPayment = method;
 
-        <section id="sobre" class="page content-page">
+    const title = document.getElementById("paymentTitle");
+    const number = document.getElementById("paymentNumber");
 
-            <h2>SOBRE KAMBULLA</h2>
+    title.textContent = "PAGAMENTO POR " + method.toUpperCase();
 
-            <div class="card">
+    if (method === "M-Pesa") {
 
-                <p>
-                    Kambulla aka The Young Nigga Star (theyns) é um artista
-                    da cidade da Beira, Moçambique, que encontra na música
-                    uma forma de expressar experiências, pensamentos e
-                    diferentes perspectivas sobre a vida.
-                </p>
+        number.textContent = MPESA_NUMBER
+            ? "Número para pagamento: " + MPESA_NUMBER
+            : "Número de pagamento será disponibilizado em breve.";
 
-                <br>
+    } else {
 
-                <p>
-                    Movido pela criatividade e pela vontade de
-                    construir uma identidade própria, Kambulla
-                    explora diferentes sonoridades e transforma
-                    as suas vivências em música.
-                </p>
+        number.textContent = EMOLA_NUMBER
+            ? "Número para pagamento: " + EMOLA_NUMBER
+            : "Número de pagamento será disponibilizado em breve.";
 
-                <br>
+    }
 
-                <p>
-                    Este é o seu espaço oficial, onde podes
-                    acompanhar a sua evolução, conhecer os seus
-                    projectos e ficar por dentro dos próximos
-                    lançamentos.
-                </p>
+    showPage("pagamento");
+}
 
-            </div>
+/* ENVIAR PEDIDO PELO WHATSAPP */
 
-        </section>
+function sendWhatsApp(event) {
 
-        <!-- REDES SOCIAIS -->
+    event.preventDefault();
 
-        <section id="redes" class="page content-page">
+    if (!WHATSAPP_NUMBER) {
 
-            <h2>ACOMPANHA O KAMBULLA NAS REDES SOCIAIS</h2>
+        alert("O WhatsApp da loja ainda não foi configurado.");
+        return;
 
-            <div class="socials">
+    }
 
-                <a href="https://youtube.com/@kambulla_theyns"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    ▶ YouTube
-                </a>
+    if (!selectedPayment) {
 
-                <a href="https://on.soundcloud.com/ChAwaa8KVifBGrxF6m"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    ♪ SoundCloud
-                </a>
+        alert("Escolhe primeiro o método de pagamento.");
+        return;
 
-                <a href="https://www.instagram.com/kambulla_theyns"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    ◎ Instagram
-                </a>
+    }
 
-                <a href="https://x.com/kambulla_theyns"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    𝕏 X
-                </a>
+    const buyerName =
+        document.getElementById("buyerName").value.trim();
 
-                <a href="https://www.facebook.com/profile.php?id=100066304885758"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    f Facebook
-                </a>
+    const transactionNumber =
+        document.getElementById("transactionNumber").value.trim();
 
-            </div>
+    if (!buyerName) {
 
-        </section>
+        alert("Por favor, escreve o teu nome.");
+        document.getElementById("buyerName").focus();
+        return;
 
-    </main>
+    }
 
-    <footer>
-        © 2026 KAMBULLA — Todos os direitos reservados.
-    </footer>
+    if (!transactionNumber) {
 
-    <script>
+        alert("Por favor, introduz o número da transação.");
+        document.getElementById("transactionNumber").focus();
+        return;
 
-        /* CONFIGURAÇÃO DA LOJA */
+    }
 
-        const WHATSAPP_NUMBER = "258875472765";
-        const MPESA_NUMBER = "+258846660151";
-        const EMOLA_NUMBER = "+258875472765";
+    const message =
+        "Olá, Kambulla! Quero comprar o álbum DI≠ERENTE.\n\n" +
+        "Nome do comprador: " + buyerName + "\n" +
+        "Produto: DI≠ERENTE — Álbum Digital\n" +
+        "Valor: 197 MT\n" +
+        "Método de pagamento: " + selectedPayment + "\n" +
+        "Número da transação: " + transactionNumber + "\n\n" +
+        "Vou anexar o comprovativo de pagamento nesta conversa.\n" +
+        "Aguardo a confirmação da minha compra. Obrigado!";
 
-        let selectedPayment = "";
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
 
-        /* NAVEGAÇÃO ENTRE PÁGINAS */
+    window.open(url, "_blank");
 
-        function showPage(pageId, updateHistory = true) {
+}
 
-            const pages = document.querySelectorAll(".page");
-            const links = document.querySelectorAll(".nav-links [data-page]");
-
-            const target = document.getElementById(pageId);
-
-            if (!target || !target.classList.contains("page")) {
-                pageId = "inicio";
-            }
-
-            pages.forEach(page => {
-                page.classList.remove("active");
-            });
-
-            document.getElementById(pageId).classList.add("active");
-
-            const activeNavPage =
-                pageId === "compra" || pageId === "pagamento"
-                ? "loja"
-                : pageId;
-
-            links.forEach(link => {
-                link.classList.toggle(
-                    "active",
-                    link.dataset.page === activeNavPage
-                );
-            });
-
-            if (updateHistory) {
-                history.pushState(
-                    { page: pageId },
-                    "",
-                    "#" + pageId
-                );
-            }
-
-            window.scrollTo(0, 0);
-        }
-
-        document.querySelectorAll("[data-page]").forEach(link => {
-
-            link.addEventListener("click", function(event) {
-
-                event.preventDefault();
-
-                showPage(this.dataset.page);
-
-            });
-
-        });
-
-        /* BOTÃO VOLTAR DO NAVEGADOR */
-
-        window.addEventListener("popstate", function() {
-
-            const pageId = location.hash.replace("#", "") || "inicio";
-
-            showPage(pageId, false);
-
-        });
-
-        /* PÁGINA INICIAL */
-
-        const initialPage = location.hash.replace("#", "");
-
-        if (initialPage && document.getElementById(initialPage)) {
-            showPage(initialPage, false);
-        } else {
-            showPage("inicio", false);
-        }
-
-        /* ABRIR PROCESSO DE COMPRA */
-
-        function openOrder() {
-
-            selectedPayment = "";
-
-            document.getElementById("buyerName").value = "";
-            document.getElementById("transactionNumber").value = "";
-
-            showPage("compra");
-
-        }
-
-        /* ESCOLHER MÉTODO DE PAGAMENTO */
-
-        function selectPayment(method) {
-
-            selectedPayment = method;
-
-            const title = document.getElementById("paymentTitle");
-            const number = document.getElementById("paymentNumber");
-
-            title.textContent = "PAGAMENTO POR " + method.toUpperCase();
-
-            if (method === "M-Pesa") {
-
-                number.textContent = MPESA_NUMBER
-                    ? "Número para pagamento: " + MPESA_NUMBER
-                    : "Número de pagamento será disponibilizado em breve.";
-
-            } else {
-
-                number.textContent = EMOLA_NUMBER
-                    ? "Número para pagamento: " + EMOLA_NUMBER
-                    : "Número de pagamento será disponibilizado em breve.";
-
-            }
-
-            showPage("pagamento");
-
-        }
-
-        /* ENVIAR PEDIDO PELO WHATSAPP */
-
-        function sendWhatsApp(event) {
-
-            event.preventDefault();
-
-            if (!WHATSAPP_NUMBER) {
-
-                alert("O WhatsApp da loja ainda não foi configurado.");
-
-                return;
-
-            }
-
-            if (!selectedPayment) {
-
-                alert("Escolhe primeiro o método de pagamento.");
-
-                return;
-
-            }
-
-            const buyerName =
-                document.getElementById("buyerName").value.trim();
-
-            const transactionNumber =
-                document.getElementById("transactionNumber").value.trim();
-
-            if (!buyerName) {
-
-                alert("Por favor, escreve o teu nome.");
-
-                document.getElementById("buyerName").focus();
-
-                return;
-
-            }
-
-            if (!transactionNumber) {
-
-                alert("Por favor, introduz o número da transação.");
-
-                document.getElementById("transactionNumber").focus();
-
-                return;
-
-            }
-
-            const message =
-                "Olá, Kambulla! Quero comprar o álbum DI≠ERENTE.\n\n" +
-                "Nome do comprador: " + buyerName + "\n" +
-                "Produto: DI≠ERENTE — Álbum Digital\n" +
-                "Valor: 197 MT\n" +
-                "Método de pagamento: " + selectedPayment + "\n" +
-                "Número da transação: " + transactionNumber + "\n\n" +
-                "Vou anexar o comprovativo de pagamento nesta conversa.\n" +
-                "Aguardo a confirmação da minha compra. Obrigado!";
-
-            const url =
-                "https://wa.me/" +
-                WHATSAPP_NUMBER +
-                "?text=" +
-                encodeURIComponent(message);
-
-            window.open(url, "_blank");
-
-        }
-
-    </script>
+</script>
 
 </body>
 </html>
