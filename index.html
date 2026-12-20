@@ -373,18 +373,59 @@
             font-size: 14px;
         }
 
+        /* CAMPOS DO COMPRADOR */
+
+        .buyer-form {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .buyer-form label {
+            display: block;
+            margin: 18px 0 9px;
+            color: #00eaff;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .buyer-form input {
+            width: 100%;
+            padding: 15px;
+            background: #080808;
+            border: 1px solid #17414a;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .buyer-form input:focus {
+            border-color: #00eaff;
+            box-shadow: 0 0 10px rgba(0, 234, 255, 0.15);
+        }
+
+        .buyer-form input::placeholder {
+            color: #666;
+        }
+
         .whatsapp-button {
             display: inline-block;
-            margin-top: 22px;
-            padding: 16px 22px;
+            width: 100%;
+            margin-top: 25px;
+            padding: 17px 15px;
             border-radius: 30px;
             background: #00eaff;
             color: #000;
             text-decoration: none;
+            text-align: center;
             font-size: 13px;
             font-weight: bold;
             letter-spacing: 1px;
             transition: 0.3s;
+            border: none;
+            cursor: pointer;
         }
 
         .whatsapp-button:hover {
@@ -691,19 +732,49 @@
                 </div>
 
                 <p>
-                    Depois de efectuar o pagamento, envia o comprovativo
-                    pelo WhatsApp para confirmação da tua compra.
+                    Depois de efectuar o pagamento, preenche os teus dados
+                    e envia o comprovativo pelo WhatsApp.
                 </p>
 
-                <a href="#"
-                   class="whatsapp-button"
-                   onclick="sendWhatsApp(event)">
-                    ENVIAR COMPROVATIVO PELO WHATSAPP
-                </a>
+                <!-- DADOS DO COMPRADOR -->
+
+                <div class="buyer-form">
+
+                    <label for="buyerName">O TEU NOME</label>
+
+                    <input
+                        type="text"
+                        id="buyerName"
+                        placeholder="Escreve o teu nome completo"
+                        maxlength="80"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="transactionNumber">
+                        NÚMERO DA TRANSAÇÃO
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transactionNumber"
+                        placeholder="Introduz o número da transação"
+                        maxlength="60"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    class="whatsapp-button"
+                    onclick="sendWhatsApp(event)">
+                    ENVIAR PEDIDO PELO WHATSAPP
+                </button>
 
                 <p class="order-note">
-                    O álbum só será enviado depois da confirmação
-                    do pagamento.
+                    Não te esqueças de anexar o comprovativo de pagamento
+                    na conversa do WhatsApp. O álbum será enviado depois
+                    da confirmação do pagamento.
                 </p>
 
                 <button class="back-button" onclick="showPage('compra')">
@@ -867,7 +938,7 @@
 
         /* CONFIGURAÇÃO DA LOJA */
 
-        const WHATSAPP_NUMBER = "+258875472765";
+        const WHATSAPP_NUMBER = "258875472765";
         const MPESA_NUMBER = "+258846660151";
         const EMOLA_NUMBER = "+258875472765";
 
@@ -891,8 +962,6 @@
             });
 
             document.getElementById(pageId).classList.add("active");
-
-            /* Mantém LOJA seleccionada durante a compra */
 
             const activeNavPage =
                 pageId === "compra" || pageId === "pagamento"
@@ -955,11 +1024,14 @@
 
             selectedPayment = "";
 
+            document.getElementById("buyerName").value = "";
+            document.getElementById("transactionNumber").value = "";
+
             showPage("compra");
 
         }
 
-        /* ESCOLHER MÉTODO E ABRIR OUTRA PÁGINA */
+        /* ESCOLHER MÉTODO DE PAGAMENTO */
 
         function selectPayment(method) {
 
@@ -988,7 +1060,7 @@
 
         }
 
-        /* ENVIAR COMPROVATIVO PELO WHATSAPP */
+        /* ENVIAR PEDIDO PELO WHATSAPP */
 
         function sendWhatsApp(event) {
 
@@ -1010,11 +1082,41 @@
 
             }
 
+            const buyerName =
+                document.getElementById("buyerName").value.trim();
+
+            const transactionNumber =
+                document.getElementById("transactionNumber").value.trim();
+
+            if (!buyerName) {
+
+                alert("Por favor, escreve o teu nome.");
+
+                document.getElementById("buyerName").focus();
+
+                return;
+
+            }
+
+            if (!transactionNumber) {
+
+                alert("Por favor, introduz o número da transação.");
+
+                document.getElementById("transactionNumber").focus();
+
+                return;
+
+            }
+
             const message =
                 "Olá, Kambulla! Quero comprar o álbum DI≠ERENTE.\n\n" +
+                "Nome do comprador: " + buyerName + "\n" +
+                "Produto: DI≠ERENTE — Álbum Digital\n" +
                 "Valor: 197 MT\n" +
                 "Método de pagamento: " + selectedPayment + "\n" +
-                "Gostaria de enviar o comprovativo para confirmação da minha compra.";
+                "Número da transação: " + transactionNumber + "\n\n" +
+                "Vou anexar o comprovativo de pagamento nesta conversa.\n" +
+                "Aguardo a confirmação da minha compra. Obrigado!";
 
             const url =
                 "https://wa.me/" +
