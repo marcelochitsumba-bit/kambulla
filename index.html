@@ -8,7 +8,6 @@
 
 <title>KAMBULLA — Site Oficial</title>
 
-<!-- PRÉ-VISUALIZAÇÃO AO PARTILHAR -->
 <meta name="description" content="Site oficial de Kambulla. Descobre a sua música, projectos, lançamentos e novidades.">
 
 <meta property="og:type" content="website">
@@ -144,30 +143,31 @@ nav {
 .nav-links a {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 11px;
     padding: 12px 0;
     color: #aab7bf;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     white-space: nowrap;
     transition: .3s;
 }
 
 .nav-icon {
-    width: 19px;
-    height: 19px;
+    width: 25px;
+    height: 25px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--cyan);
     transition: .3s;
+    flex-shrink: 0;
 }
 
 .nav-icon svg {
-    width: 19px;
-    height: 19px;
+    width: 25px;
+    height: 25px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;
@@ -593,17 +593,11 @@ p {
     letter-spacing: -1px;
 }
 
-.mpesa-brand {
-    color: #e5242b;
-}
+.mpesa-brand { color: #e5242b; }
 
-.mpesa-brand span {
-    color: #65b743;
-}
+.mpesa-brand span { color: #65b743; }
 
-.emola-brand {
-    color: #f6c900;
-}
+.emola-brand { color: #f6c900; }
 
 .payment-caption {
     color: #c6d3d9;
@@ -843,16 +837,16 @@ footer {
 
     .nav-links a {
         flex-direction: column;
-        gap: 3px;
-        font-size: 9px;
-        letter-spacing: .5px;
+        gap: 5px;
+        font-size: 11px;
+        letter-spacing: .7px;
         padding: 5px 0;
     }
 
     .nav-icon,
     .nav-icon svg {
-        width: 18px;
-        height: 18px;
+        width: 23px;
+        height: 23px;
     }
 
     main { padding-top: 85px; }
@@ -908,9 +902,7 @@ footer {
         font-size: 19px;
     }
 
-    .payment-caption {
-        font-size: 10px;
-    }
+    .payment-caption { font-size: 10px; }
 
     .whatsapp-button {
         font-size: 10px;
@@ -949,7 +941,6 @@ footer {
         <li>
             <a href="#inicio" data-page="inicio" class="active">
                 <span class="nav-icon">
-                    <!-- ÍCONE INÍCIO -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m3 10 9-7 9 7"/>
                         <path d="M5 9v12h14V9"/>
@@ -963,7 +954,6 @@ footer {
         <li>
             <a href="#loja" data-page="loja">
                 <span class="nav-icon">
-                    <!-- ÍCONE LOJA -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 7h12l1 14H5L6 7Z"/>
                         <path d="M9 7a3 3 0 0 1 6 0"/>
@@ -976,7 +966,6 @@ footer {
         <li>
             <a href="#musica" data-page="musica">
                 <span class="nav-icon">
-                    <!-- ÍCONE MÚSICA -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M9 18V5l12-2v13"/>
                         <circle cx="6" cy="18" r="3"/>
@@ -990,7 +979,6 @@ footer {
         <li>
             <a href="#sobre" data-page="sobre">
                 <span class="nav-icon">
-                    <!-- ÍCONE SOBRE -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M5 21a7 7 0 0 1 14 0"/>
@@ -1003,7 +991,6 @@ footer {
         <li>
             <a href="#redes" data-page="redes">
                 <span class="nav-icon">
-                    <!-- ÍCONE REDES SOCIAIS -->
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="18" cy="5" r="3"/>
                         <circle cx="6" cy="12" r="3"/>
